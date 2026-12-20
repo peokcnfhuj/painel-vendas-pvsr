@@ -184,13 +184,14 @@ nav::-webkit-scrollbar{display:none}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+.wafloat{position:fixed;right:16px;bottom:84px;z-index:60;background:#25d366;color:#062b16;font-weight:900;text-decoration:none;padding:13px 18px;border-radius:999px;box-shadow:0 10px 28px rgba(0,0,0,.55);display:flex;align-items:center;gap:8px;font-size:15px}@media(min-width:700px){.wafloat{bottom:24px}}
 </style><style>nav a{font-size:12px;white-space:nowrap}</style></head><body>
-<header><div class="logo">PVSR <b>HOLDING TECH</b> BUY</div><div class="sub">Painel de Vendas · catálogo oficial de divulgação</div></header>
-<div class="hero"><div class="eyebrow">Catálogo oficial PVSR</div><h1>Todos os projetos.<br><span>Um só painel.</span></h1>
-<p class="lead">Livros, apps, jogos e jornais da <b>PVSR HOLDING TECH</b> num lugar só. Veja o que é cada projeto, para quem ele serve e o que você recebe — depois peça pelo painel e acompanhe tudo na sua conta.</p>
-<div class="cta-row"><a class="btn open" href="#catalogo">Ver o catálogo</a><a class="btn share" href="#destaque-casal">Jogo de casal personalizado</a><a class="btn copy" href="#como-funciona">Como funciona</a></div>
-<div class="trust"><span><b>Pedido</b> pelo painel</span><span><b>Código</b> de resgate na sua conta</span><span><b>Jornais</b> gratuitos</span><span><b>Post pronto</b> pra divulgar</span></div>
-<div class="stats"><div class="stat"><b id="total">0</b><span>projetos</span></div><div class="stat"><b id="free">0</b><span>gratuitos</span></div><div class="stat"><b id="paid">0</b><span>pagos ou anúncios</span></div><div class="stat"><b>5</b><span>em andamento</span></div><div class="stat"><b>1 toque</b><span>post pronto</span></div></div></div>
+<header><div class="logo">PVSR <b>HOLDING TECH</b> BUY</div><div class="sub">Painel de Vendas · catálogo de vendas oficial da empresa PVSR HOLDING TECH</div></header>
+<div class="hero"><div class="eyebrow">Catálogo de vendas oficial · PVSR HOLDING TECH</div><h1>Todos os projetos.<br><span>Um só painel.</span></h1>
+<p class="lead">Livros, apps, jogos, jornais e <b>serviços</b> da <b>PVSR HOLDING TECH</b> num lugar só. Veja o que é cada projeto, para quem ele serve e o que você recebe — depois peça pelo painel e acompanhe tudo na sua conta.</p>
+<div class="cta-row"><a class="btn open" href="#catalogo">Ver o catálogo</a><a class="btn share" href="#destaque-casal">Jogo de casal personalizado</a><a class="btn copy" href="#servicos">Serviços</a><a class="btn copy" href="#como-funciona">Como funciona</a></div>
+<div class="cta-row"><a class="btn share" href="https://wa.me/5511939200209?text=Ol%C3%A1!%20Vim%20pelo%20Painel%20de%20Vendas%20PVSR%20HOLDING%20TECH%20BUY%20e%20quero%20saber%20mais." target="_blank" rel="noopener">💬 Falar no WhatsApp (11) 93920-0209</a></div><div class="trust"><span><b>Pedido</b> pelo painel</span><span><b>Código</b> de resgate na sua conta</span><span><b>Jornais</b> gratuitos</span><span><b>Post pronto</b> pra divulgar</span></div>
+<div class="stats"><div class="stat"><b id="total">0</b><span>projetos</span></div><div class="stat"><b id="free">0</b><span>gratuitos</span></div><div class="stat"><b id="paid">0</b><span>pagos ou anúncios</span></div><div class="stat"><b>5</b><span>em andamento</span></div><div class="stat"><b>6</b><span>serviços</span></div><div class="stat"><b>1 toque</b><span>post pronto</span></div></div></div>
 <img class="heroart" src="artes/hero.jpg" alt="Arte espacial azul e dourada PVSR"></div>
 <div class="wrap" id="como-funciona"><section class="reveal"><h2 class="sec">Como <span>funciona</span></h2>
 <div class="steps">
@@ -204,6 +205,7 @@ nav::-webkit-scrollbar{display:none}
 <button onclick="painelAtalho('jogo')">🎮 Quero jogar</button>
 <button onclick="painelAtalho('gratis')">✅ Quero gratuito</button>
 <button onclick="painelAtalho('app')">📱 Quero app</button>
+<button onclick="document.getElementById('servicos').scrollIntoView({behavior:'smooth'})">🛠️ Quero um serviço</button>
 <button onclick="painelAtalho('todos')">Ver tudo</button>
 </div></section></div>
 <div class="controls"><input id="q" type="search" placeholder="Buscar… ex.: jogo de casal, Bune, jornal, música">
@@ -227,6 +229,22 @@ nav::-webkit-scrollbar{display:none}
 <section id="catalogo"><h2 class="sec">Catálogo <span>de venda</span></h2><div class="grid" id="grid"></div><p id="empty" style="display:none;color:#cbbd93">Nada encontrado. Tenta outra palavra.</p></section>
 
 <section id="andamento"><h2 class="sec">Projetos <span>em andamento</span></h2><p style="color:#c9d9f6">O que está nascendo na PVSR HOLDING TECH. Sem link e sem preço por enquanto — acompanha aqui e chama no atendimento pra entrar na lista.</p><div class="grid" id="grid-andamento"></div></section>
+
+
+<section id="servicos"><h2 class="sec">Serviços <span>PVSR</span></h2>
+<p style="color:#c9d9f6">Além do catálogo, a PVSR HOLDING TECH faz por você: <b>automação</b>, <b>sites profissionais</b> sob demanda ou pré-estabelecidos, <b>catálogos online</b> do simples ao avançado e <b>assinaturas</b> de streaming, IA e serviços digitais legítimos e autorizados. Toque em <b>Pedir</b>, conte o que você precisa na observação e o atendimento combina preço e prazo antes de qualquer confirmação.</p>
+<div class="conta" style="margin-bottom:18px"><h3>Assinaturas — categorias consultáveis</h3>
+<p>Consulte a disponibilidade no pedido. Trabalhamos só com serviços legítimos e autorizados; o atendimento confirma o que está disponível e o plano antes de qualquer pagamento.</p>
+<p><b>🎬 Streaming:</b> vídeo e filmes/séries · música · esporte ao vivo · TV e canais · infantil e família · documentários · anime</p>
+<p><b>🤖 Inteligência artificial:</b> IA de texto e chat · IA de imagem · IA de vídeo · IA de voz e áudio · IA de código e programação · IA de estudo e pesquisa</p>
+<p><b>💼 Serviços digitais:</b> design e edição · produtividade e escritório · nuvem e armazenamento · segurança e antivírus/VPN · educação e cursos · jogos e games · leitura e audiolivros</p>
+<div class="cta-row"><button class="btn share" onclick="painelEscolherPedido('Assinaturas de streaming')">Consultar streaming</button><button class="btn copy" onclick="painelEscolherPedido('Assinaturas de IA e serviços digitais')">Consultar IA e serviços</button></div></div>
+<div class="grid" id="grid-servicos"></div>
+<div class="conta" style="margin-top:18px"><h3>Não achou o que você procura?</h3>
+<p>Pede do seu jeito: conta o que você quer — produto, serviço, assinatura ou ideia — e o atendimento responde se consegue fazer, com preço e prazo antes de você confirmar.</p>
+<div class="row"><input id="custom-oque" placeholder="O que você procura? ex.: site pra minha barbearia"></div>
+<div class="row" style="margin-top:10px"><textarea id="custom-detalhes" placeholder="Detalhes: como você quer, pra quando, quanto pode investir (opcional)"></textarea></div>
+<div class="row" style="margin-top:10px"><button class="btn share" onclick="painelPedidoPersonalizado()">Pedir personalizado</button><a class="btn open" href="https://wa.me/5511939200209?text=Ol%C3%A1!%20Vim%20pelo%20Painel%20de%20Vendas%20PVSR%20HOLDING%20TECH%20BUY%20e%20quero%20saber%20mais." target="_blank" rel="noopener">💬 WhatsApp direto</a></div></div></section>
 
 <section id="minhas-compras"><h2 class="sec">Minhas <span>compras</span></h2>
 <div class="conta" id="conta-box">
@@ -272,16 +290,18 @@ nav::-webkit-scrollbar{display:none}
 <details><summary>Como encomendo o jogo de casal?</summary><p>Toque em Pedir no jogo de casal e conte a história na observação: como se conheceram, momentos marcantes, lugares e o que quer no final. O atendimento combina preço e prazo com você.</p></details>
 <details><summary>Por que as Bibliotecas são fechadas?</summary><p>É acervo próprio, não aberto ao público. Você solicita acesso ou compra pelo pedido no painel e recebe seu código de resgate.</p></details>
 <details><summary>Posso divulgar os projetos?</summary><p>Pode. Cada card tem o botão <b>Divulgar</b>, que copia um post pronto pra WhatsApp ou Instagram, com descrição e link quando houver.</p></details>
+<details><summary>Vocês fazem site e automação pra minha empresa?</summary><p>Fazemos. Site profissional sob demanda ou pré-estabelecido, catálogo online do simples ao avançado e automação de tarefas e atendimento. Toque em <b>Pedir</b> no serviço, conte o que você precisa e o atendimento combina preço e prazo antes de você confirmar.</p></details>
+<details><summary>Como funcionam as assinaturas?</summary><p>São assinaturas de streaming, IA e serviços digitais <b>legítimos e autorizados</b>, combinadas no atendimento. Na entrega, seu acesso fica guardado na sua conta aqui no painel, com link, login e instruções.</p></details>
 <details><summary>E os projetos em andamento?</summary><p>São o que está nascendo na PVSR, como o Arcanum Astroflow Jornal, com lançamento marcado para <b>23/12/2026</b>. Faça o pedido pra entrar na lista e ser avisado.</p></details>
 </div>
-<div class="finalcta"><h2>Pronto pra escolher?</h2><p>Comece pelo gratuito, presenteie com um jogo de casal ou peça o projeto que combina com você. Seu pedido e seu acesso ficam organizados num lugar só.</p>
-<div class="cta-row"><a class="btn open" href="#catalogo">Ver o catálogo</a><a class="btn share" href="#minhas-compras">Fazer um pedido</a></div></div>
+<div class="finalcta"><h2>Pronto pra escolher?</h2><p>Comece pelo gratuito, presenteie com um jogo de casal, peça um serviço pra sua empresa ou o projeto que combina com você. Seu pedido e seu acesso ficam organizados num lugar só.</p>
+<div class="cta-row"><a class="btn open" href="#catalogo">Ver o catálogo</a><a class="btn share" href="#minhas-compras">Fazer um pedido</a><a class="btn copy" href="https://wa.me/5511939200209?text=Ol%C3%A1!%20Vim%20pelo%20Painel%20de%20Vendas%20PVSR%20HOLDING%20TECH%20BUY%20e%20quero%20saber%20mais." target="_blank" rel="noopener">💬 WhatsApp (11) 93920-0209</a></div></div>
 </section>
 <section id="posts"><h2 class="sec">Posts <span>prontos</span></h2><div id="postlist"></div></section>
 </main>
-<footer>PVSR HOLDING TECH BUY · por Pedro Reis<br>Jornais e Logística são gratuitos. O resto é pago ou por anúncios — preço e condições no atendimento.</footer>
-<nav><a href="#catalogo">Catálogo</a><a href="#como-funciona">Como funciona</a><a href="#andamento">Andamento</a><a href="#minhas-compras">Pedidos</a><a href="#ajuda">Ajuda</a><a href="#posts">Posts</a><a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">Topo</a></nav>
-<div class="toast" id="toast">Post copiado!</div>
+<footer><b>Catálogo de vendas oficial da empresa PVSR HOLDING TECH</b><br>PVSR HOLDING TECH BUY · por Pedro Reis<br>Contato direto: <a href="https://wa.me/5511939200209?text=Ol%C3%A1!%20Vim%20pelo%20Painel%20de%20Vendas%20PVSR%20HOLDING%20TECH%20BUY%20e%20quero%20saber%20mais." target="_blank" rel="noopener" style="color:#25d366;font-weight:900">WhatsApp (11) 93920-0209</a><br>Jornais e Logística são gratuitos. O resto é pago ou por anúncios — preço e condições no atendimento.</footer>
+<nav><a href="#catalogo">Catálogo</a><a href="#como-funciona">Como funciona</a><a href="#andamento">Andamento</a><a href="#servicos">Serviços</a><a href="#minhas-compras">Pedidos</a><a href="#ajuda">Ajuda</a><a href="#posts">Posts</a><a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">Topo</a></nav>
+<a class="wafloat" href="https://wa.me/5511939200209?text=Ol%C3%A1!%20Vim%20pelo%20Painel%20de%20Vendas%20PVSR%20HOLDING%20TECH%20BUY%20e%20quero%20saber%20mais." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">💬 WhatsApp</a><div class="toast" id="toast">Post copiado!</div>
 <script>
 const P=[
 {n:"Arcanum Academy",c:"Livros",s:"No ar",d:"Plataforma de estudos arcanos: biblioteca, sala de leitura e livros 3D que giram na tela e abrem ali mesmo pra ler.",q:"Pra quem quer estudar ocultismo com tudo organizado num lugar só.",b:"Acesso à plataforma e à sala de leitura, conforme o plano combinado.",u:"https://arcanumacadamy.sbs/",a:0,t:"Pago ou anúncios"},
@@ -334,6 +354,19 @@ function postAnd(p){return "🚀 Em andamento na PVSR HOLDING TECH: "+p.n+"\n\n"
 document.getElementById('grid-andamento').innerHTML=AND.map((p,i)=>'<article class="card">'+art(p)+'<div class="body"><div class="cat">'+p.c+'</div><h2>'+p.n+'</h2><div><span class="status wait">'+p.s+'</span><span class="tipo">Em andamento</span></div><p>'+p.d+'</p>'+(p.q?'<p class="paraquem">'+p.q+'</p>':'')+(p.b?'<div class="recebe"><b>Você recebe:</b> '+p.b+'</div>':'')+'<div class="row"><button class="btn" onclick="painelEscolherPedido(\''+p.n+'\')">Pedir</button><button class="btn share" data-and="'+i+'">Divulgar</button></div></div></article>').join('');
 document.querySelectorAll('[data-and]').forEach(b=>b.onclick=()=>copy(postAnd(AND[+b.dataset.and])));
 
+
+const SERV=[
+{n:"Automação de tarefas e atendimento",c:"Serviços",s:"Sob encomenda",d:"Automatizamos o trabalho repetitivo do seu negócio: respostas e atendimento, avisos, organização de pedidos, planilhas e rotinas que hoje tomam seu tempo todo dia.",q:"Pra quem vende ou atende pelo celular e perde tempo com tarefa manual.",b:"Automação montada pro seu caso, com orientação de uso.",a:16},
+{n:"Site profissional sob demanda",c:"Serviços",s:"Sob encomenda",d:"Criamos seu site do zero, com a cara da sua marca: página de venda, site da empresa, portfólio ou página de produto, bonito no celular, tablet, computador e TV.",q:"Pra quem quer presença profissional na internet, feita sob medida.",b:"Site publicado com seu domínio e visual premium.",a:8},
+{n:"Site pré-estabelecido",c:"Serviços",s:"Pronto pra adaptar",d:"Modelos de site já estruturados pela PVSR, adaptados com seu nome, suas cores, seus produtos e seus textos. Mais rápido que fazer do zero, sem perder o acabamento.",q:"Pra quem quer site bonito no ar em menos tempo.",b:"Site adaptado pra sua marca e publicado.",a:2},
+{n:"Catálogo online — simples ao avançado",c:"Serviços",s:"Sob encomenda",d:"Seu catálogo de produtos ou serviços online: do simples, só com fotos e botão de pedido, ao avançado, com busca, categorias, pedido pelo painel e área do cliente.",q:"Pra loja, prestador de serviço e quem vende pelo WhatsApp.",b:"Catálogo publicado, com pedido organizado num lugar só.",a:7},
+{n:"Assinaturas de streaming",c:"Serviços",s:"Consultar",d:"Assinaturas de streaming legítimas e autorizadas, em todas as categorias consultáveis: vídeo (filmes e séries), música, esporte ao vivo, TV e canais, infantil e família, documentários e anime. Você consulta a disponibilidade no pedido e o atendimento confirma o plano.",q:"Pra quem quer entretenimento completo, com acesso organizado num lugar só.",b:"Acesso entregue e guardado na sua conta aqui no painel.",a:3},
+{n:"Assinaturas de IA e serviços digitais",c:"Serviços",s:"Consultar",d:"Assinaturas legítimas e autorizadas de IA e serviços digitais, em todas as categorias consultáveis: IA de texto, imagem, vídeo, voz e código; design e edição; produtividade; nuvem; segurança; educação; jogos; leitura e audiolivros. Você consulta a disponibilidade no pedido e o atendimento confirma o plano.",q:"Pra quem usa IA e serviços digitais pra criar, estudar ou trabalhar, sem complicação.",b:"Acesso entregue e guardado na sua conta aqui no painel.",a:11}
+];
+function postServ(p){return "🛠️ "+p.n+" — PVSR HOLDING TECH\n\n"+p.d+"\n"+p.q+"\n🎁 Você recebe: "+p.b+"\n\n👉 Pede pelo Painel de Vendas PVSR e conta o que você precisa.\n\n#PVSR #PVSRHoldingTech"}
+document.getElementById('grid-servicos').innerHTML=SERV.map((p,i)=>'<article class="card">'+art(p)+'<div class="body"><div class="cat">'+p.c+'</div><h2>'+p.n+'</h2><div><span class="status">'+p.s+'</span><span class="tipo">Serviço</span></div><p>'+p.d+'</p><p class="paraquem">'+p.q+'</p><div class="recebe"><b>Você recebe:</b> '+p.b+'</div><div class="row"><button class="btn" onclick="painelEscolherPedido(\''+p.n+'\')">Pedir</button><button class="btn share" data-serv="'+i+'">Divulgar</button></div></div></article>').join('');
+document.querySelectorAll('[data-serv]').forEach(b=>b.onclick=()=>copy(postServ(SERV[+b.dataset.serv])));
+
 const posts=[
 "✅ Autorizados PVSR HOLDING TECH BUY:\n\nArcanum Jornal, Arcanum Lernomand, Arcanum SBS, IPTV Poro Play, Zapp e muito mais.\n\nChama no atendimento e escolhe o seu.\n\n#PVSR #PVSRHoldingTech",
 "🚀 PVSR HOLDING TECH BUY chegou!\n\nLivros, apps e jogos pagos ou por anúncios, jornais gratuitos e ecossistema gratuito num só catálogo. Escolhe o seu e chama no atendimento.\n\n#PVSR #PVSRHoldingTech",
@@ -342,6 +375,11 @@ const posts=[
 "🚀 Projetos em andamento na PVSR HOLDING TECH:\n\nAtlas · Arcanum Astroflow Jornal (lançamento 23/12/2026) · Cria Vídeo · Engineer, construtor de app por IA · Nimbo Drive.\n\nAcompanha no painel e chama no atendimento pra entrar na lista.\n\n#PVSR #PVSRHoldingTech",
 "📚 Bibliotecas Arcanum: livros próprios, acervo fechado.\n\nSolicita acesso ou compra pelo pedido no Painel de Vendas PVSR e recebe seu código de resgate.",
 "💛 Jogo de casal personalizado PVSR: a história de vocês em fases jogáveis no celular, pelo link.\n\nEncomenda pelo Painel de Vendas PVSR e conta a história no pedido.",
+"🛠️ Serviços PVSR HOLDING TECH:\n\nAutomação, sites profissionais sob demanda e pré-estabelecidos, catálogos online do simples ao avançado e assinaturas de streaming, IA e serviços digitais.\n\n👉 Pede pelo Painel de Vendas PVSR.\n\n#PVSR #PVSRHoldingTech",
+"🌐 Seu site profissional, sem dor de cabeça:\n\nSob demanda, do zero com a cara da sua marca, ou pré-estabelecido, adaptado pra você e no ar mais rápido. Catálogo online do simples ao avançado também.\n\n👉 Pede pelo Painel de Vendas PVSR.",
+"🤖 Automação pra seu negócio parar de perder tempo:\n\nAtendimento, avisos, pedidos e rotinas automáticas, montadas pro seu caso pela PVSR HOLDING TECH.\n\n👉 Pede pelo Painel de Vendas PVSR.",
+"🎬🤖 Assinaturas pela PVSR HOLDING TECH:\n\nStreaming de vídeo, música e esporte; IA de texto, imagem, vídeo, voz e código; design, produtividade, nuvem, segurança, educação e jogos.\n\nConsulta a disponibilidade no pedido pelo Painel de Vendas PVSR.",
+"🔎 Não achou o que procura?\n\nNo Painel de Vendas PVSR tem pedido personalizado: conta o que você quer — produto, serviço ou assinatura — e o atendimento responde se consegue fazer.\n\n👉 Pede pelo painel.",
 "✅ Logística PVSR é gratuita: faz parte do ecossistema pra você identificar e rastrear suas compras.\n\n👉 pvsr-logistica.vercel.app"
 ];
 document.getElementById('postlist').innerHTML=posts.map((t,i)=>'<div class="post">'+t+'<div class="row"><button class="btn copy" data-p="'+i+'">Copiar post</button></div></div>').join('');
@@ -379,7 +417,8 @@ $id('admin-lista').innerHTML='<h3 style="margin-top:16px">Entregas</h3>'+(d.entr
 }catch(e){$id('admin-msg').textContent=e.message}}
 
 const STATUS_PEDIDO={pendente:'⏳ Aguardando atendimento',aprovado:'✅ Aprovado — preparando entrega',recusado:'❌ Recusado — fale com o atendimento',entregue:'🎉 Entregue — resgate seu código acima'};
-function painelPopularProdutos(){const sel=$id('ped-produto');if(!sel||sel.options.length)return;[...P.map(p=>p.n),...AND.map(p=>p.n+' (em andamento)')].forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;sel.appendChild(o)})}
+function painelPopularProdutos(){const sel=$id('ped-produto');if(!sel||sel.options.length)return;[...P.map(p=>p.n),...SERV.map(p=>p.n+' (serviço)'),...AND.map(p=>p.n+' (em andamento)'),'Pedido personalizado (não achei o que procuro)'].forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;sel.appendChild(o)})}
+function painelPedidoPersonalizado(){const oq=($id('custom-oque').value||'').trim();const det=($id('custom-detalhes').value||'').trim();painelEscolherPedido('Pedido personalizado');$id('ped-obs').value=(oq?('Procuro: '+oq+'. '):'')+det;$id('conta-msg').textContent=painelUser?'Pedido personalizado pronto: confira nome e contato e envie.':'Entre ou crie sua conta pra enviar seu pedido personalizado.'}
 function painelEscolherPedido(nome){painelPopularProdutos();const sel=$id('ped-produto');[...sel.options].forEach(o=>{if(o.value===nome||o.value.startsWith(nome))sel.value=o.value});document.getElementById('minhas-compras').scrollIntoView({behavior:'smooth'});$id('conta-msg').textContent=painelUser?'Produto escolhido: '+nome+'. Confira nome e contato e envie o pedido.':'Entre ou crie sua conta pra pedir: '+nome}
 async function painelPedir(){try{const d=await painelApi({acao:'pedido-criar',produto:$id('ped-produto').value,nome:$id('ped-nome').value,contato:$id('ped-contato').value,observacao:$id('ped-obs').value});$id('conta-msg').textContent='Pedido enviado: '+d.pedido.produto+' — aguardando atendimento.';$id('ped-obs').value='';await painelMeusPedidos()}catch(e){$id('conta-msg').textContent=e.message}}
 async function painelMeusPedidos(){try{const d=await painelApi({acao:'meus-pedidos'});$id('meus-pedidos').innerHTML=d.pedidos.length?'<h3 style="margin-top:14px">Meus pedidos</h3>'+d.pedidos.map(p=>`<div class="entrega"><b>${esc(p.produto)}</b><div class="campo pedido-status st-${esc(p.status)}">${esc(STATUS_PEDIDO[p.status]||p.status)}</div>${p.codigo?`<div class="campo">Código de resgate: <b>${esc(p.codigo)}</b></div>`:''}${p.observacao?`<div class="campo">Obs.: ${esc(p.observacao)}</div>`:''}</div>`).join(''):'<p style="margin-top:12px">Nenhum pedido ainda.</p>'}catch(e){$id('conta-msg').textContent=e.message}}
