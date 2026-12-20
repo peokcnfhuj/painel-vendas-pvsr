@@ -467,8 +467,97 @@ select#ped-produto{color:#fff}
 @media(max-height:500px) and (orientation:landscape){.wafloat{bottom:16px}main{padding-bottom:60px}}
 @media print{header,nav,.wafloat,.toast,.controls,.chooser{display:none!important}body{background:#fff;color:#111}main{padding-bottom:20px}}
 </style>
+
+<style id="v15-menu-tres-riscos">
+/* ===== v15 — menu três riscos premium, alinhado em toda tela ===== */
+header{flex-direction:row!important;align-items:center!important;justify-content:space-between;gap:14px}
+.brand{min-width:0;flex:1 1 auto}
+.brand .logo,.brand .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.menu-btn{flex:0 0 auto;width:52px;height:52px;border-radius:16px;border:1px solid var(--line);
+ background:linear-gradient(160deg,rgba(232,199,102,.16),rgba(10,20,44,.78));cursor:pointer;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0;
+ box-shadow:0 14px 32px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14);transition:border-color .2s ease,transform .2s ease}
+.menu-btn:hover{border-color:rgba(232,199,102,.75);transform:translateY(-1px)}
+.menu-btn:focus-visible,.menu-fechar:focus-visible,.menu-item:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.menu-btn span{display:block;width:24px;height:3px;border-radius:999px;background:linear-gradient(92deg,var(--gold),var(--gold2));
+ transition:transform .28s ease,opacity .2s ease}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(9px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+.menu-rotulo{flex:0 0 auto;font-size:11px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2)}
+@media(max-width:560px){.menu-rotulo{display:none}}
+.menu-overlay{position:fixed;inset:0;z-index:80;background:rgba(1,3,10,.66);backdrop-filter:blur(5px);
+ opacity:0;pointer-events:none;transition:opacity .28s ease}
+.menu-overlay.on{opacity:1;pointer-events:auto}
+.menu-lateral{position:fixed;top:0;right:0;z-index:90;height:100dvh;width:min(88vw,392px);
+ transform:translateX(105%);visibility:hidden;transition:transform .32s cubic-bezier(.22,.9,.28,1),visibility 0s linear .32s;
+ background:linear-gradient(165deg,rgba(16,30,64,.97),rgba(3,7,18,.98) 58%);
+ border-left:1px solid rgba(232,199,102,.45);box-shadow:-28px 0 70px rgba(0,0,0,.6);
+ display:flex;flex-direction:column;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+.menu-lateral.on{transform:translateX(0);visibility:visible;transition:transform .32s cubic-bezier(.22,.9,.28,1)}
+.menu-topo{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid rgba(232,199,102,.28)}
+.menu-topo .logo{font-size:clamp(16px,4.6vw,20px);white-space:nowrap}
+.menu-topo p{margin:4px 0 0;color:var(--mut);font-size:12.5px;line-height:1.5}
+.menu-fechar{flex:0 0 auto;width:48px;height:48px;border-radius:14px;border:1px solid rgba(125,184,255,.4);
+ background:rgba(10,20,44,.8);color:var(--gold2);font-size:22px;font-weight:900;cursor:pointer;line-height:1}
+.menu-status{margin:14px 0 4px;border:1px solid rgba(232,199,102,.35);background:rgba(232,199,102,.09);
+ border-radius:14px;padding:12px 14px;color:#f3e7c3;font-size:13.5px;line-height:1.55}
+.menu-corpo{overflow-y:auto;overscroll-behavior:contain;padding:6px 2px 10px;scrollbar-width:thin}
+.menu-grupo{margin:18px 0 8px;font-size:11px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2)}
+.menu-grupo:first-child{margin-top:10px}
+.menu-item{display:flex;align-items:center;gap:13px;width:100%;min-height:56px;text-align:left;text-decoration:none;
+ color:var(--ink);background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.10);border-radius:16px;
+ padding:10px 14px;margin:0 0 8px;cursor:pointer;font:inherit;transition:border-color .18s ease,background .18s ease,transform .18s ease}
+.menu-item[hidden]{display:none!important}
+.menu-item:hover{border-color:rgba(232,199,102,.6);background:rgba(232,199,102,.09);transform:translateX(-2px)}
+.menu-item .mi{flex:0 0 40px;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+ font-size:19px;background:linear-gradient(160deg,rgba(232,199,102,.20),rgba(30,80,180,.22));border:1px solid rgba(232,199,102,.28)}
+.menu-item b{display:block;font-size:15px;line-height:1.3}
+.menu-item small{display:block;color:var(--mut);font-size:12.5px;line-height:1.4;margin-top:1px}
+.menu-item .seta{margin-left:auto;color:var(--gold2);font-weight:900;flex:0 0 auto}
+.menu-item.wa{border-color:rgba(37,211,102,.55);background:rgba(37,211,102,.12)}
+.menu-rodape{padding-top:14px;border-top:1px solid rgba(232,199,102,.28);color:var(--mut);font-size:12.5px;line-height:1.6;text-align:center}
+body.menu-aberto{overflow:hidden}
+@media(min-width:1600px){.menu-lateral{width:430px}}
+@media(prefers-reduced-motion:reduce){.menu-lateral,.menu-overlay,.menu-btn span,.menu-item{transition:none}}
+@media print{.menu-btn,.menu-rotulo,.menu-lateral,.menu-overlay{display:none!important}}
+</style>
 </head><body>
-<header><div class="logo">PVSR <b>HOLDING TECH</b> BUY</div><div class="sub">Catálogo de vendas e divulgação oficial · 2027</div></header>
+<header><div class="brand"><div class="logo">PVSR <b>HOLDING TECH</b> BUY</div><div class="sub">Catálogo de vendas e divulgação oficial · 2027</div></div><span class="menu-rotulo" aria-hidden="true">Menu</span><button type="button" class="menu-btn" id="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-lateral" aria-haspopup="dialog"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button></header>
+<div class="menu-overlay" id="menu-overlay" hidden></div>
+<aside class="menu-lateral" id="menu-lateral" role="dialog" aria-modal="true" aria-label="Menu do Painel de Vendas" aria-hidden="true">
+<div class="menu-topo"><div><div class="logo">PVSR <b>HOLDING TECH</b> BUY</div>
+<p>Catálogo de vendas e divulgação oficial · 2027<br>Tudo do painel, num lugar só.</p></div>
+<button type="button" class="menu-fechar" id="menu-fechar" aria-label="Fechar menu">✕</button></div>
+<p class="menu-status" id="menu-status">Entre ou crie sua conta pra pedir, resgatar e acompanhar suas compras.</p>
+<div class="menu-corpo">
+<p class="menu-grupo">Navegar</p>
+<button type="button" class="menu-item " data-menu-acao="topo" ><span class="mi" aria-hidden="true">🏠</span><span><b>Início</b><small>Topo do painel, com a mensagem de 2027</small></span><span class="seta" aria-hidden="true">›</span></button>
+<a class="menu-item " href="#como-funciona" ><span class="mi" aria-hidden="true">🧭</span><span><b>Como funciona</b><small>Escolher, pedir e resgatar em 3 passos</small></span><span class="seta" aria-hidden="true">›</span></a>
+<a class="menu-item " href="#catalogo" ><span class="mi" aria-hidden="true">🛍️</span><span><b>Catálogo</b><small>Livros, apps, jogos, jornais e IPTV</small></span><span class="seta" aria-hidden="true">›</span></a>
+<a class="menu-item " href="#destaque-casal" ><span class="mi" aria-hidden="true">💛</span><span><b>Jogo de casal</b><small>A história de vocês virando fases jogáveis</small></span><span class="seta" aria-hidden="true">›</span></a>
+<a class="menu-item " href="#servicos" ><span class="mi" aria-hidden="true">🛠️</span><span><b>Serviços</b><small>Automação, sites, catálogos e assinaturas</small></span><span class="seta" aria-hidden="true">›</span></a>
+<a class="menu-item " href="#andamento" ><span class="mi" aria-hidden="true">🚀</span><span><b>Projetos em andamento</b><small>Atlas, Astroflow, Engineer e o que vem aí</small></span><span class="seta" aria-hidden="true">›</span></a>
+<p class="menu-grupo">Comprar</p>
+<button type="button" class="menu-item " data-menu-acao="pedido" ><span class="mi" aria-hidden="true">📝</span><span><b>Fazer um pedido</b><small>Escolha o produto e envie pelo painel</small></span><span class="seta" aria-hidden="true">›</span></button>
+<button type="button" class="menu-item " data-menu-acao="personalizado" ><span class="mi" aria-hidden="true">🔎</span><span><b>Pedido personalizado</b><small>Não achou o que procura? A gente procura</small></span><span class="seta" aria-hidden="true">›</span></button>
+<a class="menu-item " href="#minhas-compras" ><span class="mi" aria-hidden="true">🎟️</span><span><b>Minhas compras</b><small>Resgatar código e ver link, login e senha</small></span><span class="seta" aria-hidden="true">›</span></a>
+<button type="button" class="menu-item " data-menu-acao="meus-pedidos" ><span class="mi" aria-hidden="true">📦</span><span><b>Meus pedidos</b><small>Acompanhar o status do que você pediu</small></span><span class="seta" aria-hidden="true">›</span></button>
+<p class="menu-grupo">Minha conta</p>
+<button type="button" class="menu-item " data-menu-acao="entrar" data-so-deslogado><span class="mi" aria-hidden="true">🔑</span><span><b>Entrar</b><small>Acessar sua conta de comprador ou ADM</small></span><span class="seta" aria-hidden="true">›</span></button>
+<button type="button" class="menu-item " data-menu-acao="criar" data-so-deslogado><span class="mi" aria-hidden="true">✨</span><span><b>Criar conta</b><small>Cadastro grátis pra qualquer pessoa</small></span><span class="seta" aria-hidden="true">›</span></button>
+<button type="button" class="menu-item " data-menu-acao="recuperar" data-so-deslogado><span class="mi" aria-hidden="true">🛟</span><span><b>Recuperar senha</b><small>Com seu código de recuperação</small></span><span class="seta" aria-hidden="true">›</span></button>
+<button type="button" class="menu-item " data-menu-acao="conta" data-so-logado hidden><span class="mi" aria-hidden="true">👤</span><span><b>Minha conta e perfil</b><small>Seus dados, pedidos e compras</small></span><span class="seta" aria-hidden="true">›</span></button>
+<button type="button" class="menu-item " data-menu-acao="adm" ><span class="mi" aria-hidden="true">👑</span><span><b>Área do ADM</b><small>Pedidos recebidos, entregas e códigos</small></span><span class="seta" aria-hidden="true">›</span></button>
+<button type="button" class="menu-item " data-menu-acao="sair" data-so-logado hidden><span class="mi" aria-hidden="true">🚪</span><span><b>Sair da conta</b><small>Encerrar a sessão neste aparelho</small></span><span class="seta" aria-hidden="true">›</span></button>
+<p class="menu-grupo">Divulgação e ajuda</p>
+<a class="menu-item " href="#posts" ><span class="mi" aria-hidden="true">📣</span><span><b>Posts prontos</b><small>Copie e poste no WhatsApp ou Instagram</small></span><span class="seta" aria-hidden="true">›</span></a>
+<a class="menu-item " href="#ajuda" ><span class="mi" aria-hidden="true">❓</span><span><b>Perguntas frequentes</b><small>Como compra, recebe e resgata</small></span><span class="seta" aria-hidden="true">›</span></a>
+<a class="menu-item wa" href="https://wa.me/5511939200209?text=Ol%C3%A1!%20Vim%20pelo%20Painel%20de%20Vendas%20PVSR%20HOLDING%20TECH%20BUY%20e%20quero%20saber%20mais." target="_blank" rel="noopener" ><span class="mi" aria-hidden="true">💬</span><span><b>WhatsApp direto</b><small>(11) 93920-0209 · falar com o atendimento</small></span><span class="seta" aria-hidden="true">›</span></a>
+</div>
+<div class="menu-rodape">Catálogo oficial da <b>PVSR HOLDING TECH</b><br>Atualizado para 2027 · por Pedro Reis</div>
+</aside>
+
 <div class="hero"><div class="eyebrow">Catálogo de vendas e divulgação · oficial PVSR HOLDING TECH · 2027</div><h1>Todos os projetos.<br><span>Um só painel.</span></h1><p class="lead">Em <b>2027</b>, livros, apps, jogos, jornais e <b>serviços</b> da <b>PVSR HOLDING TECH</b> num lugar só. Veja o que é cada projeto, para quem ele serve e o que você recebe — depois peça pelo painel e acompanhe tudo na sua conta.</p><div class="ano2027"><span class="selo">✨ Novo ano · 2027</span><h2>2027 é o ano de construir, vender e crescer.</h2><p>A <b>PVSR HOLDING TECH</b> entra em 2027 com catálogo renovado, serviços, projetos em andamento e tudo organizado num só painel: você escolhe, pede, resgata e acessa sem complicação. <b>Que 2027 seja o seu ano de virada</b> — e a gente constrói ele com você.</p></div>
 <div class="cta-row"><a class="btn open" href="#catalogo">Ver o catálogo</a><a class="btn share" href="#destaque-casal">Jogo de casal</a><a class="btn copy" href="#servicos">Serviços</a><a class="btn copy" href="#como-funciona">Como funciona</a></div>
 <div class="cta-row"><a class="btn share" href="https://wa.me/5511939200209?text=Ol%C3%A1!%20Vim%20pelo%20Painel%20de%20Vendas%20PVSR%20HOLDING%20TECH%20BUY%20e%20quero%20saber%20mais." target="_blank" rel="noopener">💬 Falar no WhatsApp (11) 93920-0209</a></div><div class="trust"><span><b>Pedido</b> pelo painel</span><span><b>Código</b> de resgate na sua conta</span><span><b>Jornais</b> gratuitos</span><span><b>Post pronto</b> pra divulgar</span><span><b>Atualizado</b> para 2027</span></div>
@@ -563,13 +652,13 @@ Ele aparece só agora. Se esquecer a senha, é esse código que devolve sua cont
 </div>
 <div id="logado-area" style="display:none">
 <div class="ola-row"><p id="ola"></p><span class="papel-badge" id="papel-badge"></span><button type="button" class="btn2" onclick="painelSair()">Sair da conta</button></div>
-<div class="subbox"><h3>Meu perfil</h3>
+<div class="subbox" id="meu-perfil"><h3>Meu perfil</h3>
 <div class="row"><input id="perfil-nome" placeholder="Seu nome" autocomplete="name" aria-label="Seu nome"><input id="perfil-contato" placeholder="WhatsApp de contato" autocomplete="tel" aria-label="WhatsApp de contato"><input id="perfil-email" type="email" readonly aria-label="E-mail da conta (não muda)"></div>
 <div class="row" style="margin-top:10px"><button type="button" class="btn2" id="btn-perfil" onclick="painelPerfilSalvar()">Salvar perfil</button></div></div>
 <div class="subbox"><h3>Resgatar compra</h3>
 <p>Cole o código que você recebeu na entrega e o acesso fica guardado aqui.</p>
 <div class="row"><input id="codigo-resgate" placeholder="Código de resgate ex.: PVSR-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Código de resgate"><button type="button" class="btn" id="btn-resgatar" onclick="painelResgatar()">Resgatar compra</button></div></div>
-<div class="subbox"><h3>Fazer um pedido</h3>
+<div class="subbox" id="fazer-pedido"><h3>Fazer um pedido</h3>
 <p>Escolha o produto, confira seu nome e contato e envie. O pedido cai no atendimento e você acompanha o status aqui.</p>
 <div class="row"><select id="ped-produto" aria-label="Produto do pedido"></select><input id="ped-nome" placeholder="Seu nome" aria-label="Seu nome no pedido"></div>
 <div class="row" style="margin-top:10px"><input id="ped-contato" placeholder="WhatsApp ou e-mail de contato" aria-label="Contato do pedido"></div>
@@ -959,5 +1048,84 @@ async function painelPedir(){
  ['ped-nome',painelPedir],['ped-contato',painelPedir],
  ['adm-reset-email',painelAdminResetSenha],['adm-reset-senha',painelAdminResetSenha]
 ].forEach(([id,fn])=>{const el=$id(id);if(el)el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();fn()}})});
+</script>
+
+<script>
+/* v15 — menu três riscos: abre/fecha, Esc, foco preso, ações de conta/pedido */
+(function(){
+  const btn=document.getElementById('menu-btn'),drawer=document.getElementById('menu-lateral'),
+        overlay=document.getElementById('menu-overlay'),fechar=document.getElementById('menu-fechar'),
+        status=document.getElementById('menu-status');
+  if(!btn||!drawer||!overlay)return;
+  let aberto=false;
+  const focaveis=()=>[...drawer.querySelectorAll('a[href],button:not([disabled])')]
+    .filter(e=>e.offsetParent!==null&&!e.hidden);
+  function atualizarConta(){
+    const u=(typeof painelUser!=='undefined')?painelUser:null;
+    status.textContent=u
+      ?('Olá, '+u.nome+' · '+(u.papel==='admin'?'👑 Administrador (ADM)':'🛍️ Comprador')+'. Seus pedidos e compras estão aqui no painel.')
+      :'Entre ou crie sua conta pra pedir, resgatar e acompanhar suas compras.';
+    drawer.querySelectorAll('[data-so-deslogado]').forEach(e=>e.hidden=!!u);
+    drawer.querySelectorAll('[data-so-logado]').forEach(e=>e.hidden=!u);
+  }
+  function abrir(){
+    atualizarConta();aberto=true;
+    overlay.hidden=false;requestAnimationFrame(()=>overlay.classList.add('on'));
+    drawer.classList.add('on');drawer.setAttribute('aria-hidden','false');
+    btn.setAttribute('aria-expanded','true');btn.setAttribute('aria-label','Fechar menu');
+    document.body.classList.add('menu-aberto');
+    setTimeout(()=>fechar.focus({preventScroll:true}),60);
+  }
+  function fecharMenu(devolverFoco){
+    if(!aberto)return;aberto=false;
+    overlay.classList.remove('on');setTimeout(()=>{overlay.hidden=true},300);
+    drawer.classList.remove('on');drawer.setAttribute('aria-hidden','true');
+    btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','Abrir menu');
+    document.body.classList.remove('menu-aberto');
+    if(devolverFoco!==false)btn.focus({preventScroll:true});
+  }
+  btn.addEventListener('click',()=>aberto?fecharMenu():abrir());
+  fechar.addEventListener('click',()=>fecharMenu());
+  overlay.addEventListener('click',()=>fecharMenu());
+  document.addEventListener('keydown',e=>{
+    if(!aberto)return;
+    if(e.key==='Escape'){e.preventDefault();fecharMenu();return}
+    if(e.key!=='Tab')return;
+    const f=focaveis();if(!f.length)return;
+    const primeiro=f[0],ultimo=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===primeiro){e.preventDefault();ultimo.focus()}
+    else if(!e.shiftKey&&document.activeElement===ultimo){e.preventDefault();primeiro.focus()}
+  });
+  const ir=id=>{const el=document.getElementById(id);if(el)el.scrollIntoView({
+    behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+  const focar=(id,ms)=>setTimeout(()=>{const el=document.getElementById(id);
+    if(el)el.focus({preventScroll:true})},ms||700);
+  drawer.querySelectorAll('a.menu-item').forEach(a=>a.addEventListener('click',()=>fecharMenu(false)));
+  drawer.querySelectorAll('[data-menu-acao]').forEach(el=>el.addEventListener('click',()=>{
+    const acao=el.getAttribute('data-menu-acao');
+    const logado=(typeof painelUser!=='undefined')&&!!painelUser;
+    fecharMenu(false);
+    setTimeout(()=>{
+      if(acao==='topo')window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+      else if(acao==='pedido'){ir(logado?'fazer-pedido':'minhas-compras');
+        if(typeof painelMsg==='function')painelMsg(logado?'Escolha o produto, confira nome e contato e envie o pedido.':'Entre ou crie sua conta pra fazer seu pedido.');
+        focar(logado?'ped-produto':'entrar-email')}
+      else if(acao==='personalizado'){if(typeof painelEscolherPedido==='function')painelEscolherPedido('Pedido personalizado')}
+      else if(acao==='meus-pedidos'){ir(logado?'fazer-pedido':'minhas-compras');
+        if(logado&&typeof painelMeusPedidos==='function')painelMeusPedidos();
+        else if(typeof painelMsg==='function')painelMsg('Entre na sua conta pra acompanhar seus pedidos.')}
+      else if(acao==='entrar'||acao==='criar'||acao==='recuperar'){
+        if(typeof painelAba==='function')painelAba(acao);ir('minhas-compras');
+        focar(acao==='entrar'?'entrar-email':acao==='criar'?'criar-nome':'rec-email')}
+      else if(acao==='conta'){ir(logado?'meu-perfil':'minhas-compras');
+        if(!logado&&typeof painelAba==='function')painelAba('entrar')}
+      else if(acao==='adm'){ir('minhas-compras');
+        const adm=document.getElementById('admin-box');
+        if(logado&&adm&&adm.style.display!=='none'){setTimeout(()=>adm.scrollIntoView({behavior:'smooth'}),500)}
+        else if(typeof painelMsg==='function')painelMsg('Área do ADM: entre com a conta de administrador pra ver pedidos e entregas.')}
+      else if(acao==='sair'){if(typeof painelSair==='function')painelSair()}
+    },80);
+  }));
+})();
 </script>
 </body></html>
