@@ -1,0 +1,82 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Painel de Vendas — PVSR HOLDING TECH BUY</title><meta name="theme-color" content="#050505"><link rel="manifest" href="manifest.webmanifest"><style>
+*{box-sizing:border-box}body{margin:0;background:#050505;color:#f5ecd7;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:#ffd76a}header{position:sticky;top:0;z-index:5;background:rgba(5,5,5,.94);backdrop-filter:blur(8px);border-bottom:1px solid #6b5518;padding:14px 16px}
+.logo{font-weight:900;letter-spacing:.04em;font-size:20px}.logo b{color:#ffd400}.sub{color:#cbbd93;font-size:13px;margin-top:2px}
+.hero{padding:22px 16px 8px;background:radial-gradient(600px 300px at 80% -50px,rgba(255,212,0,.25),transparent),#050505}
+.hero h1{font-size:34px;line-height:1.05;margin:0;text-transform:uppercase;font-style:italic}.hero h1 span{color:#ffd400}
+.hero p{color:#d8cba3;line-height:1.5}.stats{display:flex;gap:8px;flex-wrap:wrap}.stat{border:1px solid #6b5518;border-radius:14px;padding:10px 12px;background:#111}.stat b{color:#ffd400;font-size:20px;display:block}.stat span{font-size:12px;color:#cbbd93}
+.controls{padding:14px 16px;position:sticky;top:66px;background:#050505;z-index:4}
+input[type=search]{width:100%;padding:14px;border-radius:14px;border:1px solid #6b5518;background:#141414;color:#fff;font-size:16px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;}.chips::-webkit-scrollbar{display:none}.chips{padding:10px 0 2px}.chip{flex:0 0 auto;border:1px solid #6b5518;background:#141414;color:#f5ecd7;border-radius:999px;padding:9px 14px;font-weight:700}.chip.on{background:#ffd400;color:#111;border-color:#ffd400}
+main{padding:6px 16px 90px}.grid{display:grid;grid-template-columns:1fr;gap:14px}@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+.card{border:1px solid #4a3d16;border-radius:20px;padding:16px;background:linear-gradient(160deg,#171410,#0c0c0c)}
+.cat{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#ffd400;font-weight:800}
+.card h2{margin:6px 0;font-size:22px}.card p{color:#d8cba3;line-height:1.45;margin:6px 0}
+.status{display:inline-block;padding:5px 10px;border-radius:999px;background:#1d2a16;color:#b7f28a;font-size:12px;font-weight:800}.status.wait{background:#2a2110;color:#ffd76a}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.btn{border:0;border-radius:12px;padding:12px 14px;font-weight:900;text-decoration:none;display:inline-block;cursor:pointer;font-size:15px}
+.open{background:#ffd400;color:#111}.share{background:#e10600;color:#fff}.copy{background:#222;color:#ffd76a;border:1px solid #6b5518}
+section h2.sec{font-size:26px;text-transform:uppercase;font-style:italic}section h2.sec span{color:#ffd400}
+.post{border:1px solid #4a3d16;border-radius:18px;padding:16px;background:#101010;margin-bottom:12px;white-space:pre-wrap;line-height:1.5;color:#eee3c2}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:#ffd400;color:#111;font-weight:900;padding:12px 18px;border-radius:999px;display:none;z-index:9}
+footer{padding:24px 16px 100px;color:#9c8f6d;text-align:center;border-top:1px solid #332a12}
+nav{position:fixed;bottom:0;left:0;right:0;background:rgba(8,8,8,.96);border-top:1px solid #6b5518;display:flex;justify-content:space-around;padding:10px}
+nav a{text-decoration:none;font-weight:800;font-size:13px}
+</style></head><body>
+<header><div class="logo">PVSR <b>HOLDING TECH</b> BUY</div><div class="sub">Painel de Vendas · catálogo oficial de divulgação</div></header>
+<div class="hero"><h1>Todos os projetos.<br><span>Um só painel.</span></h1>
+<p>Catálogo de venda e divulgação da PVSR HOLDING TECH: livros, apps, jornais, IA e jogos. Toque em <b>Divulgar</b> e copie o post pronto pra WhatsApp ou Instagram.</p>
+<div class="stats"><div class="stat"><b id="total">0</b><span>projetos</span></div><div class="stat"><b id="online">0</b><span>no ar</span></div><div class="stat"><b>1 toque</b><span>post pronto</span></div></div></div>
+<div class="controls"><input id="q" type="search" placeholder="Buscar projeto… ex.: Bune, vídeo, jornal">
+<div class="chips" id="chips"></div></div>
+<main>
+<section id="catalogo"><h2 class="sec">Catálogo <span>de venda</span></h2><div class="grid" id="grid"></div><p id="empty" style="display:none;color:#cbbd93">Nada encontrado. Tenta outra palavra.</p></section>
+<section id="posts"><h2 class="sec">Posts <span>prontos</span></h2><div id="postlist"></div></section>
+</main>
+<footer>PVSR HOLDING TECH BUY · por Pedro Reis<br>Preço e condições: falar direto no atendimento.</footer>
+<nav><a href="#catalogo">Catálogo</a><a href="#posts">Posts</a><a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">Topo</a></nav>
+<div class="toast" id="toast">Post copiado!</div>
+<script>
+const P=[
+{n:"Arcanum Academy",c:"Livros",s:"No ar",d:"Plataforma de livros e estudos arcanos, com biblioteca, sala de leitura e livros 3D que giram e abrem na tela.",u:"https://arcanumacadamy.sbs/"},
+{n:"Ritual de Riqueza — Bune",c:"Livros",s:"No ar",d:"Livro premium de 71 páginas + site com leitor completo: sigilo, enn palavra por palavra e ritual passo a passo.",u:"https://ritual-de-riqueza-bune.vercel.app/"},
+{n:"Ritual de Sitri — Magnetismo",c:"Livros",s:"No ar",d:"Livro premium de 71 páginas + site com leitor completo: magnetismo amoroso e sexual, passo a passo sem subentendido.",u:"https://ritual-de-sitri-magnetismo.vercel.app/"},
+{n:"Bibliotecas Arcanum",c:"Livros",s:"No ar",d:"Bibliotecas digitais com dezenas de obras de ocultismo e espiritualidade pra ler no celular.",u:""},
+{n:"PVSR Play",c:"Apps",s:"No ar",d:"IPTV com catálogo público de filmes, séries e TV ao vivo. Sinal liberado na gestão após ativação.",u:""},
+{n:"PVSR Music",c:"Apps",s:"No ar",d:"App de música Android e web, fundo preto espacial, feito pra ouvir sem complicação.",u:"https://pvsr-music-web.vercel.app"},
+{n:"PVSR Logística",c:"Apps",s:"No ar",d:"Rastreio de encomendas no próprio site, com área de gestão escondida e frete integrado.",u:"https://pvsr-logistica.vercel.app"},
+{n:"PVSR INVEST",c:"Jornais",s:"Diário",d:"Relatório e jornal diário de investimentos e negócios, com série de educação financeira.",u:"https://jornal-pvsr-invest.vercel.app/"},
+{n:"Arcanum Jornal",c:"Jornais",s:"2x ao dia",d:"Jornal de ocultismo e astrologia, edições novas duas vezes por dia, leitura no celular.",u:"https://arcanum-jornal.vercel.app/"},
+{n:"Arcanum Astroflow Jornal",c:"Jornais",s:"No ar",d:"Numerologia e astrologia com conta, progresso salvo, Cosmos 3D, lua 3D e imersão interativa.",u:"https://arcanum-astroflow-jornal.vercel.app/"},
+{n:"PVSR ONE — Wan2.1",c:"IA",s:"No ar",d:"Criador de vídeo com IA direto no celular: descreve a cena e gera o vídeo, sem PC forte.",u:"https://pvsr-one-wan.vercel.app"},
+{n:"PVSR ONE — Voz",c:"IA",s:"No ar",d:"Clonador de voz no celular: sobe um áudio curto autorizado e gera fala nova com aquela voz.",u:"https://pvsr-one-voz.vercel.app"},
+{n:"PVSR ONE — HQ",c:"IA",s:"No ar",d:"Biblioteca de HQ e clássicos pra ler no celular, com busca, ranking e continuar de onde parou.",u:"https://pvsr-one-hq.vercel.app"},
+{n:"Chat IA sem censura",c:"IA",s:"No ar",d:"Chat de IA grátis no celular, em português, sem conta e sem chave.",u:"https://nofilter-reis.vercel.app/"},
+{n:"ars'goetia Reino das sombras",c:"Jogos",s:"Em teste",d:"Jogo 2D de aventura sombria com daemons, poderes, moedas coletáveis e chefões por fase.",u:"https://pedro-alice.vercel.app/goetia-fase5/"},
+{n:"O Cartógrafo do Nevoeiro",c:"Jogos",s:"Em teste",d:"Jogo de mistério e exploração: arquivo infinito, espelhos-porta e objetivos por sala.",u:"https://o-cartografo-do-nevoeiro.vercel.app/"},
+{n:"Jogos de casal e mundos 3D",c:"Jogos",s:"Sob encomenda",d:"Jogos personalizados de casal e mundos 3D interativos feitos sob medida pra presentear.",u:""},
+{n:"Estúdio PP",c:"Apps",s:"No ar",d:"Estúdio digital pra publicidade e propaganda: organização e criação num só lugar.",u:""}
+];
+const cats=["Todos",...new Set(P.map(p=>p.c))];let cat="Todos";
+const chips=document.getElementById('chips'),grid=document.getElementById('grid'),q=document.getElementById('q');
+document.getElementById('total').textContent=P.length;
+document.getElementById('online').textContent=P.filter(p=>p.u).length;
+cats.forEach(c=>{const b=document.createElement('button');b.className='chip'+(c==='Todos'?' on':'');b.textContent=c;b.onclick=()=>{cat=c;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));render()};chips.appendChild(b)});
+function post(p){return "🔥 "+p.n+" — PVSR HOLDING TECH\n\n"+p.d+(p.u?"\n\n👉 Acessa aqui: "+p.u:"\n\n👉 Chama no atendimento pra saber mais.")+"\n\n#PVSR #PVSRHoldingTech"}
+async function copy(t){try{await navigator.clipboard.writeText(t)}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}const el=document.getElementById('toast');el.style.display='block';setTimeout(()=>el.style.display='none',1800)}
+function render(){const term=q.value.toLowerCase().trim();const list=P.filter(p=>(cat==='Todos'||p.c===cat)&&(!term||(p.n+' '+p.d+' '+p.c).toLowerCase().includes(term)));
+grid.innerHTML=list.map((p,i)=>'<article class="card"><div class="cat">'+p.c+'</div><h2>'+p.n+'</h2><span class="status'+(p.s==='Em teste'?' wait':'')+'">'+p.s+'</span><p>'+p.d+'</p><div class="row">'
++(p.u?'<a class="btn open" href="'+p.u+'" target="_blank" rel="noopener">Abrir</a>':'')
++'<button class="btn share" data-i="'+P.indexOf(p)+'">Divulgar</button></div></article>').join('');
+document.getElementById('empty').style.display=list.length?'none':'block';
+grid.querySelectorAll('.share').forEach(b=>b.onclick=()=>copy(post(P[+b.dataset.i])))}
+q.oninput=render;render();
+const posts=[
+"🚀 PVSR HOLDING TECH BUY chegou!\n\nLivros, apps, jornais, IA e jogos num só catálogo. Escolhe o seu e chama no atendimento.\n\n#PVSR #PVSRHoldingTech",
+"📚 Ritual de Riqueza — Bune e Ritual de Sitri já disponíveis!\n\nLivro premium + site com leitor completo, sigilo e passo a passo pra você mesmo fazer.\n\n👉 ritual-de-riqueza-bune.vercel.app\n👉 ritual-de-sitri-magnetismo.vercel.app",
+"🤖 PVSR ONE: vídeo com IA, clonador de voz e HQ no celular — sem PC forte.\n\n👉 pvsr-one-wan.vercel.app\n👉 pvsr-one-voz.vercel.app\n👉 pvsr-one-hq.vercel.app",
+"📰 Todo dia tem edição nova: Arcanum Jornal, Astroflow e PVSR INVEST.\n\nOcultismo, astrologia e investimentos direto no seu celular."
+];
+document.getElementById('postlist').innerHTML=posts.map((t,i)=>'<div class="post">'+t+'<div class="row"><button class="btn copy" data-p="'+i+'">Copiar post</button></div></div>').join('');
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>copy(posts[+b.dataset.p]));
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
