@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Painel de Vendas — PVSR HOLDING TECH BUY</title><meta name="theme-color" content="#050505"><link rel="manifest" href="manifest.webmanifest"><style>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Painel de Vendas — PVSR HOLDING TECH BUY</title><meta name="theme-color" content="#02040a"><link rel="manifest" href="manifest.webmanifest"><style>
 *{box-sizing:border-box}body{margin:0;background:#050505;color:#f5ecd7;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 a{color:#ffd76a}header{position:sticky;top:0;z-index:5;background:rgba(5,5,5,.94);backdrop-filter:blur(8px);border-bottom:1px solid #6b5518;padding:14px 16px}
 .logo{font-weight:900;letter-spacing:.04em;font-size:20px}.logo b{color:#ffd400}.sub{color:#cbbd93;font-size:13px;margin-top:2px}
@@ -21,60 +21,152 @@ section h2.sec{font-size:26px;text-transform:uppercase;font-style:italic}section
 footer{padding:24px 16px 100px;color:#9c8f6d;text-align:center;border-top:1px solid #332a12}
 nav{position:fixed;bottom:0;left:0;right:0;background:rgba(8,8,8,.96);border-top:1px solid #6b5518;display:flex;justify-content:space-around;padding:10px}
 nav a{text-decoration:none;font-weight:800;font-size:13px}
+
+body{background:radial-gradient(900px 500px at 85% -100px,rgba(255,212,0,.22),transparent 60%),radial-gradient(700px 420px at -10% 30%,rgba(192,192,192,.12),transparent 60%),#030304}
+.hero{padding:34px 18px 14px}.hero h1{font-size:42px;background:linear-gradient(92deg,#fff,#ffd76a 45%,#c0c0c0);-webkit-background-clip:text;background-clip:text;color:transparent}.hero h1 span{color:transparent}
+.card{border:1px solid rgba(255,215,106,.35);background:linear-gradient(160deg,rgba(255,215,106,.10),rgba(255,255,255,.03) 40%,#0a0a0c);box-shadow:0 18px 40px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.12);border-radius:24px}
+.stat{background:linear-gradient(160deg,rgba(255,215,106,.14),#0d0d0f);border-color:rgba(255,215,106,.4)}
+.btn.open{background:linear-gradient(92deg,#ffd400,#fff0b3);box-shadow:0 8px 22px rgba(255,212,0,.25)}
+.logo{font-size:22px}.post{border-color:rgba(255,215,106,.3);background:linear-gradient(160deg,rgba(255,255,255,.05),#0b0b0d)}
+
+/* v3 preto espacial + azul + dourado */
+body{background:radial-gradient(900px 520px at 85% -120px,rgba(30,107,255,.38),transparent 60%),radial-gradient(700px 460px at -10% 22%,rgba(0,194,255,.18),transparent 60%),radial-gradient(600px 400px at 50% 110%,rgba(255,212,0,.12),transparent 60%),#02040a;color:#eef4ff}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 12% 18%,#fff9,transparent),radial-gradient(1px 1px at 78% 8%,#cfe6ffcc,transparent),radial-gradient(1.5px 1.5px at 62% 34%,#fff8,transparent),radial-gradient(1px 1px at 30% 62%,#ffe9a8aa,transparent),radial-gradient(1px 1px at 90% 55%,#fff7,transparent),radial-gradient(1px 1px at 45% 85%,#cfe6ff99,transparent);z-index:0}
+header{background:rgba(2,6,18,.92);border-bottom:1px solid rgba(255,212,0,.45)}
+.logo b{color:#ffd400}.sub{color:#a9c6ff}
+.hero{background:transparent;position:relative;z-index:1}
+.hero h1{background:linear-gradient(92deg,#fff,#9fd0ff 38%,#ffd76a 78%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#c9d9f6}.stat{background:linear-gradient(160deg,rgba(30,107,255,.28),rgba(255,212,0,.08),#050a18);border-color:rgba(0,194,255,.45)}
+.stat b{color:#ffd400}.stat span{color:#a9c6ff}
+.controls{background:rgba(2,4,10,.92);z-index:4}
+input[type=search]{border-color:rgba(0,194,255,.5);background:#06122a}
+.chip{border-color:rgba(0,194,255,.45);background:#06122a;color:#eef4ff}
+.chip.on{background:linear-gradient(92deg,#1e6bff,#00c2ff);color:#fff;border-color:#ffd400}
+main,footer{position:relative;z-index:1}
+.card{border:1px solid rgba(0,194,255,.35);background:linear-gradient(165deg,rgba(30,107,255,.22),rgba(255,212,0,.06) 45%,#040918);box-shadow:0 18px 42px rgba(0,0,0,.6),0 0 0 1px rgba(255,212,0,.08) inset;overflow:hidden;padding:0}
+.card .body{padding:16px}
+.art{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center 35%}
+.cat{color:#ffd400}.card p{color:#c9d9f6}
+.status{background:rgba(0,194,255,.18);color:#9fe8ff;border:1px solid rgba(0,194,255,.4)}
+.status.wait{background:rgba(255,212,0,.14);color:#ffd76a;border-color:rgba(255,212,0,.4)}
+.btn.open{background:linear-gradient(92deg,#1e6bff,#00c2ff);color:#fff;box-shadow:0 8px 22px rgba(30,107,255,.4)}
+.btn.share{background:linear-gradient(92deg,#ffd400,#ffb300);color:#141000}
+.btn.copy{background:#06122a;color:#ffd76a;border:1px solid rgba(255,212,0,.5)}
+section h2.sec span{color:#00c2ff}
+.post{border-color:rgba(0,194,255,.35);background:linear-gradient(160deg,rgba(30,107,255,.18),#040918);color:#e6efff}
+.toast{background:#ffd400}
+footer{color:#8fb3e8;border-top:1px solid rgba(255,212,0,.3)}
+nav{background:rgba(2,6,18,.96);border-top:1px solid rgba(255,212,0,.45)}
+nav a{color:#9fd0ff}
+.heroart{object-fit:cover;object-position:center;display:block;width:calc(100% - 32px);max-width:1344px;margin-inline:auto;height:auto;aspect-ratio:800/340;border-radius:22px;border:1px solid rgba(255,212,0,.45);margin:14px 0;box-shadow:0 18px 42px rgba(0,0,0,.55)}
+
+/* v3 responsivo completo: celular, tablet, notebook, computador, TV */
+html{scroll-behavior:smooth}img,svg{max-width:100%}
+header,.hero,.controls,main,footer{width:100%;margin-inline:auto}
+header{display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.logo{line-height:1.1;text-wrap:balance}.sub{line-height:1.35}
+.hero h1{font-size:clamp(34px,7vw,72px);letter-spacing:-.01em;text-wrap:balance}
+.hero p{font-size:clamp(15px,2vw,19px);max-width:72ch}
+.card h2{font-size:clamp(20px,2.4vw,26px);line-height:1.15;text-wrap:balance}
+.card p{font-size:clamp(14px,1.6vw,16px)}
+section h2.sec{font-size:clamp(24px,4vw,40px)}
+.btn{min-height:46px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.grid{align-items:stretch}.card{display:flex;flex-direction:column}.card .body{display:flex;flex-direction:column;flex:1}.card .row{margin-top:auto;padding-top:12px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}header,.hero,.controls,main,footer{padding-left:28px;padding-right:28px}}
+@media(min-width:1024px){.grid{grid-template-columns:repeat(3,1fr)}header,.hero,.controls,main,footer{max-width:1400px}nav{display:none}footer{padding-bottom:40px}main{padding-bottom:50px}.controls{top:74px}.heroart{height:auto}}
+@media(min-width:1600px){.grid{grid-template-columns:repeat(4,1fr)}header,.hero,.controls,main,footer{max-width:1800px}body{font-size:18px}.hero h1{font-size:84px}}
+@media(max-width:639px) and (orientation:landscape){.hero{padding-top:16px}.hero h1{font-size:32px}.heroart{max-height:150px}.controls{position:static}}
+@media(max-width:380px){.logo{font-size:18px}.hero{padding-left:14px;padding-right:14px}main,.controls{padding-left:14px;padding-right:14px}.btn{flex:1}}
+.tipo{display:inline-block;margin-left:6px;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:800;border:1px solid rgba(255,212,0,.5);color:#ffd76a;background:rgba(255,212,0,.12)}
+.tipo.free{border-color:rgba(80,255,170,.5);color:#8fffc4;background:rgba(0,255,150,.10)}
+.grouphead{grid-column:1/-1;margin:18px 0 2px;font-size:clamp(22px,3.5vw,34px);text-transform:uppercase;font-style:italic}
+.grouphead span{color:#00c2ff}.grouphead small{display:block;font-size:14px;font-style:normal;text-transform:none;color:#a9c6ff;margin-top:4px;letter-spacing:0}
+
+/* v5 titulo alinhado com logo + brilho dourado animado */
+header,.hero,.controls,main,footer{padding-left:16px;padding-right:16px}
+header{align-items:flex-start;text-align:left}
+.logo,.hero h1{text-align:left;margin-left:0;padding-left:0}
+.hero h1{background:linear-gradient(100deg,#ffffff 0%,#9fd0ff 28%,#ffd400 48%,#fff3b0 55%,#ffd76a 62%,#9fd0ff 82%,#ffffff 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:titulo-brilho 4.5s ease-in-out infinite;will-change:background-position}
+.logo b{background:linear-gradient(100deg,#ffd400,#fff3b0,#ffd400);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:titulo-brilho 4.5s ease-in-out infinite}
+@keyframes titulo-brilho{0%,100%{background-position:110% 50%}50%{background-position:-10% 50%}}
+@media(min-width:640px){header,.hero,.controls,main,footer{padding-left:28px;padding-right:28px}}
+@media(max-width:380px){header,.hero,.controls,main,footer{padding-left:14px;padding-right:14px}}
+@media(prefers-reduced-motion:reduce){.hero h1,.logo b{animation:none}}
+
+.heroart{margin-left:16px!important;margin-right:16px!important;width:calc(100% - 32px)}
+@media(min-width:640px){.heroart{margin-left:28px!important;margin-right:28px!important;width:calc(100% - 56px)}}
+@media(min-width:1024px){.heroart{margin-left:max(28px,calc((100% - 1400px)/2 + 28px))!important;width:min(1344px,calc(100% - 56px))}}
+@media(min-width:1600px){.heroart{margin-left:max(28px,calc((100% - 1800px)/2 + 28px))!important}}
+@media(max-width:380px){.heroart{margin-left:14px!important;margin-right:14px!important;width:calc(100% - 28px)}}
+</style><style>@media(min-width:640px){.heroart{width:calc(100% - 56px)}}@media(max-height:500px) and (orientation:landscape){nav{display:none}footer{padding-bottom:40px}}</style><style>.heroart{margin:14px auto!important}</style><style>
+.heroart{margin-left:16px!important;margin-right:16px!important;width:calc(100% - 32px)}
+@media(min-width:640px){.heroart{margin-left:28px!important;margin-right:28px!important;width:calc(100% - 56px)}}
+@media(min-width:1024px){.heroart{margin-left:max(28px,calc((100% - 1400px)/2 + 28px))!important;width:min(1344px,calc(100% - 56px))}}
+@media(min-width:1600px){.heroart{margin-left:max(28px,calc((100% - 1800px)/2 + 28px))!important}}
+@media(max-width:380px){.heroart{margin-left:14px!important;margin-right:14px!important;width:calc(100% - 28px)}}
 </style></head><body>
 <header><div class="logo">PVSR <b>HOLDING TECH</b> BUY</div><div class="sub">Painel de Vendas · catálogo oficial de divulgação</div></header>
 <div class="hero"><h1>Todos os projetos.<br><span>Um só painel.</span></h1>
-<p>Catálogo de venda e divulgação da PVSR HOLDING TECH: livros, apps, jornais, IA e jogos. Toque em <b>Divulgar</b> e copie o post pronto pra WhatsApp ou Instagram.</p>
-<div class="stats"><div class="stat"><b id="total">0</b><span>projetos</span></div><div class="stat"><b id="online">0</b><span>no ar</span></div><div class="stat"><b>1 toque</b><span>post pronto</span></div></div></div>
-<div class="controls"><input id="q" type="search" placeholder="Buscar projeto… ex.: Bune, vídeo, jornal">
+<p>Catálogo de venda e divulgação da PVSR HOLDING TECH: livros, apps e jogos pagos ou por anúncios, jornais gratuitos e o ecossistema gratuito. Toque em <b>Divulgar</b> e copie o post pronto pra WhatsApp ou Instagram.</p>
+<div class="stats"><div class="stat"><b id="total">0</b><span>projetos</span></div><div class="stat"><b id="free">0</b><span>gratuitos</span></div><div class="stat"><b id="paid">0</b><span>pagos ou anúncios</span></div><div class="stat"><b>1 toque</b><span>post pronto</span></div></div></div>
+<img class="heroart" src="artes/hero.jpg" alt="Arte espacial azul e dourada PVSR"></div><div class="controls"><input id="q" type="search" placeholder="Buscar projeto… ex.: Bune, jornal, logística">
 <div class="chips" id="chips"></div></div>
 <main>
 <section id="catalogo"><h2 class="sec">Catálogo <span>de venda</span></h2><div class="grid" id="grid"></div><p id="empty" style="display:none;color:#cbbd93">Nada encontrado. Tenta outra palavra.</p></section>
 <section id="posts"><h2 class="sec">Posts <span>prontos</span></h2><div id="postlist"></div></section>
 </main>
-<footer>PVSR HOLDING TECH BUY · por Pedro Reis<br>Preço e condições: falar direto no atendimento.</footer>
+<footer>PVSR HOLDING TECH BUY · por Pedro Reis<br>Jornais e Logística são gratuitos. O resto é pago ou por anúncios — preço e condições no atendimento.</footer>
 <nav><a href="#catalogo">Catálogo</a><a href="#posts">Posts</a><a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">Topo</a></nav>
 <div class="toast" id="toast">Post copiado!</div>
 <script>
 const P=[
-{n:"Arcanum Academy",c:"Livros",s:"No ar",d:"Plataforma de livros e estudos arcanos, com biblioteca, sala de leitura e livros 3D que giram e abrem na tela.",u:"https://arcanumacadamy.sbs/"},
-{n:"Ritual de Riqueza — Bune",c:"Livros",s:"No ar",d:"Livro premium de 71 páginas + site com leitor completo: sigilo, enn palavra por palavra e ritual passo a passo.",u:"https://ritual-de-riqueza-bune.vercel.app/"},
-{n:"Ritual de Sitri — Magnetismo",c:"Livros",s:"No ar",d:"Livro premium de 71 páginas + site com leitor completo: magnetismo amoroso e sexual, passo a passo sem subentendido.",u:"https://ritual-de-sitri-magnetismo.vercel.app/"},
-{n:"Bibliotecas Arcanum",c:"Livros",s:"No ar",d:"Bibliotecas digitais com dezenas de obras de ocultismo e espiritualidade pra ler no celular.",u:""},
-{n:"PVSR Play",c:"Apps",s:"No ar",d:"IPTV com catálogo público de filmes, séries e TV ao vivo. Sinal liberado na gestão após ativação.",u:""},
-{n:"PVSR Music",c:"Apps",s:"No ar",d:"App de música Android e web, fundo preto espacial, feito pra ouvir sem complicação.",u:"https://pvsr-music-web.vercel.app"},
-{n:"PVSR Logística",c:"Apps",s:"No ar",d:"Rastreio de encomendas no próprio site, com área de gestão escondida e frete integrado.",u:"https://pvsr-logistica.vercel.app"},
-{n:"PVSR INVEST",c:"Jornais",s:"Diário",d:"Relatório e jornal diário de investimentos e negócios, com série de educação financeira.",u:"https://jornal-pvsr-invest.vercel.app/"},
-{n:"Arcanum Jornal",c:"Jornais",s:"2x ao dia",d:"Jornal de ocultismo e astrologia, edições novas duas vezes por dia, leitura no celular.",u:"https://arcanum-jornal.vercel.app/"},
-{n:"Arcanum Astroflow Jornal",c:"Jornais",s:"No ar",d:"Numerologia e astrologia com conta, progresso salvo, Cosmos 3D, lua 3D e imersão interativa.",u:"https://arcanum-astroflow-jornal.vercel.app/"},
-{n:"PVSR ONE — Wan2.1",c:"IA",s:"No ar",d:"Criador de vídeo com IA direto no celular: descreve a cena e gera o vídeo, sem PC forte.",u:"https://pvsr-one-wan.vercel.app"},
-{n:"PVSR ONE — Voz",c:"IA",s:"No ar",d:"Clonador de voz no celular: sobe um áudio curto autorizado e gera fala nova com aquela voz.",u:"https://pvsr-one-voz.vercel.app"},
-{n:"PVSR ONE — HQ",c:"IA",s:"No ar",d:"Biblioteca de HQ e clássicos pra ler no celular, com busca, ranking e continuar de onde parou.",u:"https://pvsr-one-hq.vercel.app"},
-{n:"Chat IA sem censura",c:"IA",s:"No ar",d:"Chat de IA grátis no celular, em português, sem conta e sem chave.",u:"https://nofilter-reis.vercel.app/"},
-{n:"ars'goetia Reino das sombras",c:"Jogos",s:"Em teste",d:"Jogo 2D de aventura sombria com daemons, poderes, moedas coletáveis e chefões por fase.",u:"https://pedro-alice.vercel.app/goetia-fase5/"},
-{n:"O Cartógrafo do Nevoeiro",c:"Jogos",s:"Em teste",d:"Jogo de mistério e exploração: arquivo infinito, espelhos-porta e objetivos por sala.",u:"https://o-cartografo-do-nevoeiro.vercel.app/"},
-{n:"Jogos de casal e mundos 3D",c:"Jogos",s:"Sob encomenda",d:"Jogos personalizados de casal e mundos 3D interativos feitos sob medida pra presentear.",u:""},
-{n:"Estúdio PP",c:"Apps",s:"No ar",d:"Estúdio digital pra publicidade e propaganda: organização e criação num só lugar.",u:""}
+{n:"Arcanum Academy",c:"Livros",s:"No ar",d:"Plataforma de livros e estudos arcanos, com biblioteca, sala de leitura e livros 3D que giram e abrem na tela.",u:"https://arcanumacadamy.sbs/",a:0,t:"Pago ou anúncios"},
+{n:"Arcanum SBS",c:"Livros",s:"Autorizado",d:"Biblioteca Page Turner: milhares de livros, leitor completo e livros 3D que giram, param na mão e abrem ali mesmo.",u:"https://www.arcanum.sbs",a:1,t:"Pago ou anúncios"},
+{n:"Arcanum Lernomand",c:"Livros",s:"Autorizado",d:"Projeto Arcanum Lernomand autorizado para divulgação pela PVSR HOLDING TECH. Chama no atendimento pra saber mais.",u:"",a:2,t:"Pago ou anúncios"},
+{n:"Poro Play — IPTV",c:"Apps",s:"Autorizado",d:"IPTV Poro Play vendido pela PVSR: catálogo de filmes, séries e TV ao vivo, sinal liberado na gestão após ativação.",u:"",a:3,t:"Pago ou anúncios"},
+{n:"Zapp",c:"Apps",s:"Autorizado",d:"Zapp autorizado para divulgação e venda pela PVSR HOLDING TECH. Chama no atendimento pra saber mais.",u:"",a:4,t:"Pago ou anúncios"},
+{n:"Ritual de Riqueza — Bune",c:"Livros",s:"No ar",d:"Livro premium de 71 páginas + site com leitor completo: sigilo, enn palavra por palavra e ritual passo a passo.",u:"https://ritual-de-riqueza-bune.vercel.app/",a:5,t:"Pago ou anúncios"},
+{n:"Ritual de Sitri — Magnetismo",c:"Livros",s:"No ar",d:"Livro premium de 71 páginas + site com leitor completo: magnetismo amoroso e sexual, passo a passo sem subentendido.",u:"https://ritual-de-sitri-magnetismo.vercel.app/",a:6,t:"Pago ou anúncios"},
+{n:"Bibliotecas Arcanum",c:"Livros",s:"No ar",d:"Bibliotecas digitais com dezenas de obras de ocultismo e espiritualidade pra ler no celular.",u:"",a:7,t:"Pago ou anúncios"},
+{n:"PVSR Play",c:"Apps",s:"No ar",d:"IPTV com catálogo público de filmes, séries e TV ao vivo. Sinal liberado na gestão após ativação.",u:"",a:8,t:"Pago ou anúncios"},
+{n:"PVSR Music",c:"Apps",s:"No ar",d:"App de música Android e web, fundo preto espacial, feito pra ouvir sem complicação.",u:"https://pvsr-music-web.vercel.app",a:9,t:"Pago ou anúncios"},
+{n:"PVSR Logística",c:"Apps",s:"No ar",d:"Parte do ecossistema PVSR para identificar e rastrear compras e encomendas. Não se paga: é o apoio gratuito das suas compras.",u:"https://pvsr-logistica.vercel.app",a:10,t:"Ecossistema gratuito"},
+{n:"PVSR INVEST",c:"Jornais",s:"Diário",d:"Jornal gratuito: relatório diário de investimentos e negócios, com série de educação financeira.",u:"https://jornal-pvsr-invest.vercel.app/",a:11,t:"Jornal gratuito"},
+{n:"Arcanum Jornal",c:"Jornais",s:"2x ao dia",d:"Jornal gratuito de ocultismo e astrologia, edições novas duas vezes por dia, leitura no celular.",u:"https://arcanum-jornal.vercel.app/",a:12,t:"Jornal gratuito"},
+{n:"Arcanum Astroflow Jornal",c:"Jornais",s:"No ar",d:"Jornal gratuito de numerologia e astrologia, com conta, progresso salvo, Cosmos 3D, lua 3D e imersão interativa.",u:"https://arcanum-astroflow-jornal.vercel.app/",a:13,t:"Jornal gratuito"},
+{n:"PVSR ONE — HQ",c:"IA",s:"No ar",d:"Biblioteca de HQ e clássicos pra ler no celular, com busca, ranking e continuar de onde parou.",u:"https://pvsr-one-hq.vercel.app",a:16,t:"Pago ou anúncios"},
+{n:"ars'goetia Reino das sombras",c:"Jogos",s:"Em teste",d:"Jogo 2D de aventura sombria com daemons, poderes, moedas coletáveis e chefões por fase.",u:"https://pedro-alice.vercel.app/goetia-fase5/",a:18,t:"Pago ou anúncios"},
+{n:"O Cartógrafo do Nevoeiro",c:"Jogos",s:"Em teste",d:"Jogo de mistério e exploração: arquivo infinito, espelhos-porta e objetivos por sala.",u:"https://o-cartografo-do-nevoeiro.vercel.app/",a:19,t:"Pago ou anúncios"},
+{n:"Jogos de casal e mundos 3D",c:"Jogos",s:"Sob encomenda",d:"Jogos personalizados de casal e mundos 3D interativos feitos sob medida pra presentear.",u:"",a:20,t:"Pago ou anúncios"}
 ];
-const cats=["Todos",...new Set(P.map(p=>p.c))];let cat="Todos";
+const cats=["Todos","Pago ou anúncios","Jornal gratuito","Ecossistema gratuito"];let cat="Todos";
 const chips=document.getElementById('chips'),grid=document.getElementById('grid'),q=document.getElementById('q');
 document.getElementById('total').textContent=P.length;
-document.getElementById('online').textContent=P.filter(p=>p.u).length;
+document.getElementById('free').textContent=P.filter(p=>p.t!=='Pago ou anúncios').length;document.getElementById('paid').textContent=P.filter(p=>p.t==='Pago ou anúncios').length;
 cats.forEach(c=>{const b=document.createElement('button');b.className='chip'+(c==='Todos'?' on':'');b.textContent=c;b.onclick=()=>{cat=c;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));render()};chips.appendChild(b)});
-function post(p){return "🔥 "+p.n+" — PVSR HOLDING TECH\n\n"+p.d+(p.u?"\n\n👉 Acessa aqui: "+p.u:"\n\n👉 Chama no atendimento pra saber mais.")+"\n\n#PVSR #PVSRHoldingTech"}
+
+function art(p){return '<img class="art" loading="lazy" src="artes/p'+p.a+'.jpg" alt="Arte de divulgação '+p.n+'">'}
+function post(p){return "🔥 "+p.n+" — PVSR HOLDING TECH\n"+(p.t==="Pago ou anúncios"?"💎 Pago ou por anúncios":"✅ Gratuito — "+p.t)+"\n\n"+p.d+(p.u?"\n\n👉 Acessa aqui: "+p.u:"\n\n👉 Chama no atendimento pra saber mais.")+"\n\n#PVSR #PVSRHoldingTech"}
 async function copy(t){try{await navigator.clipboard.writeText(t)}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}const el=document.getElementById('toast');el.style.display='block';setTimeout(()=>el.style.display='none',1800)}
-function render(){const term=q.value.toLowerCase().trim();const list=P.filter(p=>(cat==='Todos'||p.c===cat)&&(!term||(p.n+' '+p.d+' '+p.c).toLowerCase().includes(term)));
-grid.innerHTML=list.map((p,i)=>'<article class="card"><div class="cat">'+p.c+'</div><h2>'+p.n+'</h2><span class="status'+(p.s==='Em teste'?' wait':'')+'">'+p.s+'</span><p>'+p.d+'</p><div class="row">'
+const groups=[["Pago ou anúncios","Pagos ou por anúncios","Produtos e serviços de venda da PVSR, ou sustentados por anúncios."],["Jornal gratuito","Jornais gratuitos","Não se paga: leitura livre pra todo mundo."],["Ecossistema gratuito","Ecossistema gratuito","Apoio gratuito das suas compras — não se paga."]];
+function card(p){return '<article class="card">'+art(p)+'<div class="body"><div class="cat">'+p.c+'</div><h2>'+p.n+'</h2><div><span class="status'+(p.s==='Em teste'?' wait':'')+'">'+p.s+'</span><span class="tipo'+(p.t==='Pago ou anúncios'?'':' free')+'">'+(p.t==='Pago ou anúncios'?'Pago ou anúncios':'Gratuito')+'</span></div><p>'+p.d+'</p><div class="row">'
 +(p.u?'<a class="btn open" href="'+p.u+'" target="_blank" rel="noopener">Abrir</a>':'')
-+'<button class="btn share" data-i="'+P.indexOf(p)+'">Divulgar</button></div></article>').join('');
-document.getElementById('empty').style.display=list.length?'none':'block';
++'<button class="btn share" data-i="'+P.indexOf(p)+'">Divulgar</button></div></div></article>'}
+function render(){const term=q.value.toLowerCase().trim();const match=p=>(!term||(p.n+' '+p.d+' '+p.c+' '+p.t).toLowerCase().includes(term));
+let html='',count=0;
+groups.forEach(g=>{if(cat!=='Todos'&&cat!==g[0])return;const list=P.filter(p=>p.t===g[0]&&match(p));if(!list.length)return;count+=list.length;
+html+='<h3 class="grouphead">'+g[1].replace(/(gratuitos|gratuito|anúncios)/i,'<span>$1</span>')+'<small>'+g[2]+'</small></h3>'+list.map(card).join('')});
+grid.innerHTML=html;
+document.getElementById('empty').style.display=count?'none':'block';
 grid.querySelectorAll('.share').forEach(b=>b.onclick=()=>copy(post(P[+b.dataset.i])))}
 q.oninput=render;render();
 const posts=[
-"🚀 PVSR HOLDING TECH BUY chegou!\n\nLivros, apps, jornais, IA e jogos num só catálogo. Escolhe o seu e chama no atendimento.\n\n#PVSR #PVSRHoldingTech",
+"✅ Autorizados PVSR HOLDING TECH BUY:\n\nArcanum Jornal, Arcanum Lernomand, Arcanum SBS, IPTV Poro Play, Zapp e muito mais.\n\nChama no atendimento e escolhe o seu.\n\n#PVSR #PVSRHoldingTech",
+"🚀 PVSR HOLDING TECH BUY chegou!\n\nLivros, apps e jogos pagos ou por anúncios, jornais gratuitos e ecossistema gratuito num só catálogo. Escolhe o seu e chama no atendimento.\n\n#PVSR #PVSRHoldingTech",
 "📚 Ritual de Riqueza — Bune e Ritual de Sitri já disponíveis!\n\nLivro premium + site com leitor completo, sigilo e passo a passo pra você mesmo fazer.\n\n👉 ritual-de-riqueza-bune.vercel.app\n👉 ritual-de-sitri-magnetismo.vercel.app",
-"🤖 PVSR ONE: vídeo com IA, clonador de voz e HQ no celular — sem PC forte.\n\n👉 pvsr-one-wan.vercel.app\n👉 pvsr-one-voz.vercel.app\n👉 pvsr-one-hq.vercel.app",
-"📰 Todo dia tem edição nova: Arcanum Jornal, Astroflow e PVSR INVEST.\n\nOcultismo, astrologia e investimentos direto no seu celular."
+"🎮 PVSR ONE — HQ no celular: clássicos pra ler, busca, ranking e continuar de onde parou.\n\n👉 pvsr-one-hq.vercel.app",
+"📰 Jornais GRATUITOS, todo dia tem edição nova: Arcanum Jornal, Astroflow e PVSR INVEST.\n\nOcultismo, astrologia e investimentos direto no seu celular, sem pagar.",
+"✅ Logística PVSR é gratuita: faz parte do ecossistema pra você identificar e rastrear suas compras.\n\n👉 pvsr-logistica.vercel.app"
 ];
 document.getElementById('postlist').innerHTML=posts.map((t,i)=>'<div class="post">'+t+'<div class="row"><button class="btn copy" data-p="'+i+'">Copiar post</button></div></div>').join('');
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>copy(posts[+b.dataset.p]));
