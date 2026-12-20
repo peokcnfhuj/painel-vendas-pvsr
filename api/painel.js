@@ -22,16 +22,24 @@ const chaveEntrega = id => E_PREFIX + id + '.json';
 const chavePedido = id => P_PREFIX + id + '.json';
 
 async function lerJSON(k) {
+  // Só "não existe" vira null. Erro de leitura/parse sobe: tratar como inexistente
+  // poderia sobrescrever conta/entrega boa num soluço do armazenamento.
   if (useBlob) {
     const { get } = require('@vercel/blob');
-    try {
-      const r = await get(k, { access: 'private' });
-      if (!r || r.statusCode !== 200) return null;
-      return JSON.parse(await new Response(r.stream).text());
-    } catch (e) { return null; }
+    let r;
+    try { r = await get(k, { access: 'private' }); }
+    catch (e) {
+      if (/not.?found|404/i.test(String(e && (e.name + ' ' + e.message)))) return null;
+      throw e;
+    }
+    if (!r || r.statusCode === 404) return null;
+    if (r.statusCode !== 200) throw new Error('Blob respondeu ' + r.statusCode);
+    return JSON.parse(await new Response(r.stream).text());
   }
-  try { return JSON.parse(fs.readFileSync(path.join(DATA_DIR, k), 'utf8')); }
-  catch (e) { return null; }
+  let bruto;
+  try { bruto = fs.readFileSync(path.join(DATA_DIR, k), 'utf8'); }
+  catch (e) { if (e.code === 'ENOENT') return null; throw e; }
+  return JSON.parse(bruto);
 }
 async function gravarJSON(k, obj) {
   const body = JSON.stringify(obj);
@@ -46,23 +54,28 @@ async function gravarJSON(k, obj) {
 async function apagarJSON(k) {
   if (useBlob) {
     const { del } = require('@vercel/blob');
-    try { await del(k); } catch (e) {}
+    await del(k);
     return;
   }
-  try { fs.unlinkSync(path.join(DATA_DIR, k)); } catch (e) {}
+  try { fs.unlinkSync(path.join(DATA_DIR, k)); }
+  catch (e) { if (e.code !== 'ENOENT') throw e; }
 }
 async function listar(prefix) {
   if (useBlob) {
     const { list, get } = require('@vercel/blob');
-    const { blobs } = await list({ prefix, limit: 1000 });
+    const blobs = [];
+    let cursor;
+    do {
+      const pagina = await list({ prefix, limit: 1000, cursor });
+      blobs.push(...pagina.blobs);
+      cursor = pagina.hasMore ? pagina.cursor : undefined;
+    } while (cursor);
     const lidos = await Promise.all(blobs.map(async b => {
-      try {
-        const r = await get(b.pathname, { access: 'private' });
-        if (r && r.statusCode === 200) return JSON.parse(await new Response(r.stream).text());
-      } catch (e) {}
-      return null;
+      const r = await get(b.pathname, { access: 'private' });
+      if (!r || r.statusCode !== 200) throw new Error('Blob respondeu ' + (r && r.statusCode));
+      return JSON.parse(await new Response(r.stream).text());
     }));
-    return lidos.filter(Boolean);
+    return lidos;
   }
   const dir = path.join(DATA_DIR, prefix);
   try {
@@ -96,12 +109,14 @@ function decifrar(valor) {
 
 const hashSenha = (senha, salt) => crypto.scryptSync(senha, salt, 64).toString('hex');
 function senhaConfere(senha, u) {
+  if (!u || !u.salt || !u.senhaHash) return false;
   const h = Buffer.from(hashSenha(senha, u.salt), 'hex');
-  const esp = Buffer.from(u.senhaHash, 'hex');
+  const esp = Buffer.from(String(u.senhaHash), 'hex');
   return h.length === esp.length && crypto.timingSafeEqual(h, esp);
 }
 function fazerToken(email) {
-  const payload = Buffer.from(JSON.stringify({ email, exp: Date.now() + 30 * 24 * 3600 * 1000 })).toString('base64url');
+  const agora = Date.now();
+  const payload = Buffer.from(JSON.stringify({ email, iat: agora, exp: agora + 30 * 24 * 3600 * 1000 })).toString('base64url');
   return payload + '.' + crypto.createHmac('sha256', SECRET).update(payload).digest('base64url');
 }
 function verificarToken(token) {
@@ -113,14 +128,15 @@ function verificarToken(token) {
   if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;
   try {
     const d = JSON.parse(Buffer.from(p[0], 'base64url').toString());
-    return (!d.email || d.exp < Date.now()) ? null : d.email;
+    return (!d.email || d.exp < Date.now()) ? null : { email: d.email, iat: d.iat || 0 };
   } catch (e) { return null; }
 }
-function emailDaSessao(req) {
+function sessaoDaRequisicao(req) {
   const h = req.headers.authorization || '';
-  if (h.startsWith('Bearer ')) { const e = verificarToken(h.slice(7)); if (e) return e; }
+  if (h.startsWith('Bearer ')) { const s = verificarToken(h.slice(7)); if (s) return s; }
   const m = (req.headers.cookie || '').match(/(?:^|;\s*)painel_sessao=([^;]+)/);
-  return m ? verificarToken(decodeURIComponent(m[1])) : null;
+  if (!m) return null;
+  try { return verificarToken(decodeURIComponent(m[1])); } catch (e) { return null; }
 }
 const publico = u => ({ nome: u.nome, email: u.email, contato: u.contato || '', papel: u.papel, status: u.status, criadoEm: u.criadoEm });
 function entregaPublica(e) {
@@ -154,19 +170,57 @@ function enviar(res, codigo, obj, cookie) {
   res.statusCode = codigo;
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
   if (cookie) res.setHeader('Set-Cookie', cookie);
   res.end(JSON.stringify(obj));
 }
-const cookieSessao = t => 'painel_sessao=' + encodeURIComponent(t) +
-  '; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=' + (30 * 24 * 3600);
+function cookieSessao(req, t) {
+  // Secure só em HTTPS: em http://localhost o navegador descartaria o cookie e o login local quebraria.
+  const proto = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim();
+  const host = String(req.headers.host || '');
+  const seguro = proto === 'https' || (proto !== 'http' && !/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(host));
+  return 'painel_sessao=' + encodeURIComponent(t) + '; HttpOnly;' + (seguro ? ' Secure;' : '') +
+    ' SameSite=Lax; Path=/; Max-Age=' + (t ? 30 * 24 * 3600 : 0);
+}
 async function lerCorpo(req) {
-  if (req.body && typeof req.body === 'object') return req.body;
+  if (req.body && typeof req.body === 'object') {
+    if (JSON.stringify(req.body).length > 65536) { const e = new Error('Pedido grande demais.'); e.status = 413; throw e; }
+    return req.body;
+  }
   let bruto = '';
-  for await (const p of req) { bruto += p; if (bruto.length > 65536) return {}; }
-  try { return JSON.parse(bruto || '{}'); } catch (e) { return {}; }
+  for await (const p of req) {
+    bruto += p;
+    if (bruto.length > 65536) { const e = new Error('Pedido grande demais.'); e.status = 413; throw e; }
+  }
+  try { return JSON.parse(bruto || '{}'); }
+  catch (e) { const err = new Error('Dados inválidos.'); err.status = 400; throw err; }
+}
+// Freio simples contra força bruta (memória da instância; serverless pode ter várias).
+const tentativas = new Map();
+function freio(req, acao, limite) {
+  const ip = String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || '?').split(',')[0].trim();
+  const chave = acao + ':' + ip;
+  const agora = Date.now();
+  const lista = (tentativas.get(chave) || []).filter(t => agora - t < 10 * 60 * 1000);
+  lista.push(agora);
+  tentativas.set(chave, lista);
+  if (tentativas.size > 5000) tentativas.clear();
+  return lista.length > limite;
 }
 const normEmail = e => String(e || '').trim().toLowerCase();
 const normCodigo = c => String(c || '').trim().toUpperCase().replace(/\s+/g, '');
+// Aceita código digitado sem hífen (PVSRXXXX / PVSRRECXXXX) além do formato com hífen.
+function variantesCodigo(c) {
+  const n = normCodigo(c);
+  const semHifen = n.replace(/-/g, '');
+  const vars = new Set([n, semHifen]);
+  let m = semHifen.match(/^PVSRREC([0-9A-F]{12})$/);
+  if (m) vars.add('PVSR-REC-' + m[1]);
+  m = semHifen.match(/^PVSR([0-9A-F]{12})$/);
+  if (m) vars.add('PVSR-' + m[1]);
+  return [...vars];
+}
+const EMAIL_OK = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
 const novoCodigoRecuperacao = () => 'PVSR-REC-' + crypto.randomBytes(6).toString('hex').toUpperCase();
 const hashRecuperacao = c => sha('recuperacao:' + normCodigo(c));
 const texto = (v, max) => String(v || '').trim().slice(0, max);
@@ -188,8 +242,11 @@ module.exports = async (req, res) => {
       return enviar(res, 200, { temAdmin: usuarios.some(u => u.papel === 'admin') });
     }
     if (acao === 'criar' || acao === 'entrar' || acao === 'recuperar') {
+      if (freio(req, acao, acao === 'entrar' ? 30 : 15)) {
+        return enviar(res, 429, { erro: 'Muitas tentativas. Aguarde alguns minutos e tente de novo.' });
+      }
       const email = normEmail(b.email), senha = String(b.senha || '').slice(0, 200);
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return enviar(res, 400, { erro: 'Informe um e-mail válido.' });
+      if (!EMAIL_OK.test(email)) return enviar(res, 400, { erro: 'Informe um e-mail válido.' });
       if (acao === 'criar') {
         if (senha.length < 8) return enviar(res, 400, { erro: 'A senha precisa de pelo menos 8 caracteres.' });
         const nome = texto(b.nome, 80);
@@ -206,39 +263,44 @@ module.exports = async (req, res) => {
         };
         await gravarUsuario(u);
         const token = fazerToken(email);
-        return enviar(res, 201, { token, usuario: publico(u), codigoRecuperacao }, cookieSessao(token));
+        return enviar(res, 201, { token, usuario: publico(u), codigoRecuperacao }, cookieSessao(req, token));
       }
       if (acao === 'recuperar') {
         if (senha.length < 8) return enviar(res, 400, { erro: 'A nova senha precisa de pelo menos 8 caracteres.' });
         const u = await lerUsuario(email);
-        const confere = u && u.recuperacaoHash &&
-          crypto.timingSafeEqual(Buffer.from(hashRecuperacao(b.codigo)), Buffer.from(u.recuperacaoHash));
+        const confere = !!(u && u.recuperacaoHash && variantesCodigo(b.codigo).some(c => {
+          const h = Buffer.from(hashRecuperacao(c)), esp = Buffer.from(String(u.recuperacaoHash));
+          return h.length === esp.length && crypto.timingSafeEqual(h, esp);
+        }));
         if (!confere) return enviar(res, 401, { erro: 'E-mail ou código de recuperação incorretos.' });
         if (u.status !== 'autorizado') return enviar(res, 403, { erro: 'Conta revogada. Fale com o atendimento.' });
         u.salt = crypto.randomBytes(16).toString('hex');
         u.senhaHash = hashSenha(senha, u.salt);
+        u.sessaoDesde = Date.now();
         const codigoRecuperacao = novoCodigoRecuperacao();
         u.recuperacaoHash = hashRecuperacao(codigoRecuperacao);
         await gravarUsuario(u);
         const token = fazerToken(email);
-        return enviar(res, 200, { token, usuario: publico(u), codigoRecuperacao }, cookieSessao(token));
+        return enviar(res, 200, { token, usuario: publico(u), codigoRecuperacao }, cookieSessao(req, token));
       }
       if (senha.length < 6) return enviar(res, 400, { erro: 'Informe sua senha.' });
       const u = await lerUsuario(email);
       if (!u || !senhaConfere(senha, u)) return enviar(res, 401, { erro: 'E-mail ou senha incorretos.' });
       if (u.status !== 'autorizado') return enviar(res, 403, { erro: 'Conta revogada. Fale com o atendimento.' });
       const token = fazerToken(email);
-      return enviar(res, 200, { token, usuario: publico(u) }, cookieSessao(token));
+      return enviar(res, 200, { token, usuario: publico(u) }, cookieSessao(req, token));
     }
 
-    const emailSessao = emailDaSessao(req);
-    if (!emailSessao) return enviar(res, 401, { erro: 'Entre na sua conta primeiro.' });
-    const eu = await lerUsuario(emailSessao);
+    const sessao = sessaoDaRequisicao(req);
+    if (!sessao) return enviar(res, 401, { erro: 'Entre na sua conta primeiro.' });
+    const eu = await lerUsuario(sessao.email);
+    if (eu && eu.sessaoDesde && sessao.iat < eu.sessaoDesde) {
+      return enviar(res, 401, { erro: 'Sua sessão expirou porque a senha mudou. Entre de novo.' });
+    }
     if (!eu) return enviar(res, 404, { erro: 'Conta não encontrada.' });
     if (eu.status !== 'autorizado') return enviar(res, 403, { erro: 'Conta revogada. Fale com o atendimento.' });
 
-    if (acao === 'sair') return enviar(res, 200, { ok: true },
-      'painel_sessao=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0');
+    if (acao === 'sair') return enviar(res, 200, { ok: true }, cookieSessao(req, ''));
     if (acao === 'eu') return enviar(res, 200, { usuario: publico(eu) });
     if (acao === 'perfil-atualizar') {
       const nome = texto(b.nome, 80);
@@ -251,12 +313,15 @@ module.exports = async (req, res) => {
       const atual = String(b.senhaAtual || '').slice(0, 200), nova = String(b.senhaNova || '').slice(0, 200);
       if (nova.length < 8) return enviar(res, 400, { erro: 'A nova senha precisa de pelo menos 8 caracteres.' });
       if (!senhaConfere(atual, eu)) return enviar(res, 401, { erro: 'Senha atual incorreta.' });
+      if (nova === atual) return enviar(res, 400, { erro: 'A nova senha precisa ser diferente da atual.' });
       eu.salt = crypto.randomBytes(16).toString('hex');
       eu.senhaHash = hashSenha(nova, eu.salt);
+      eu.sessaoDesde = Date.now();
       const codigoRecuperacao = novoCodigoRecuperacao();
       eu.recuperacaoHash = hashRecuperacao(codigoRecuperacao);
       await gravarUsuario(eu);
-      return enviar(res, 200, { ok: true, codigoRecuperacao });
+      const token = fazerToken(eu.email);
+      return enviar(res, 200, { ok: true, codigoRecuperacao }, cookieSessao(req, token));
     }
 
     if (acao === 'minhas') {
@@ -269,11 +334,12 @@ module.exports = async (req, res) => {
     }
 
     if (acao === 'resgatar') {
+      if (freio(req, acao, 30)) return enviar(res, 429, { erro: 'Muitas tentativas. Aguarde alguns minutos e tente de novo.' });
       const codigo = normCodigo(b.codigo);
       if (codigo.length < 6) return enviar(res, 400, { erro: 'Informe o código de resgate.' });
-      const hash = sha('codigo:' + codigo);
+      const hashes = variantesCodigo(codigo).map(c => sha('codigo:' + c));
       const todas = await listar(E_PREFIX);
-      const e = todas.find(x => x.codigoHash === hash);
+      const e = todas.find(x => hashes.includes(x.codigoHash));
       if (!e) return enviar(res, 404, { erro: 'Código não encontrado. Confira e tente de novo.' });
       if (e.status !== 'ativa') return enviar(res, 403, { erro: 'Este acesso foi revogado. Fale com o atendimento.' });
       if (e.compradorEmail && e.compradorEmail !== eu.email) {
@@ -288,8 +354,8 @@ module.exports = async (req, res) => {
     }
 
     if (acao === 'pedido-criar') {
-      const produto = texto(b.produto, 120), nome = texto(b.nome, 80) || eu.nome;
-      const contato = texto(b.contato, 120), observacao = texto(b.observacao, 2000);
+      const produto = texto(b.produto, 160), nome = texto(b.nome, 80) || eu.nome;
+      const contato = texto(b.contato, 120), observacao = texto(b.observacao, 8000);
       if (!produto) return enviar(res, 400, { erro: 'Escolha o produto do pedido.' });
       if (!contato) return enviar(res, 400, { erro: 'Informe um contato (WhatsApp ou e-mail).' });
       const meus = (await listar(P_PREFIX)).filter(x => x.compradorEmail === eu.email);
@@ -331,12 +397,15 @@ module.exports = async (req, res) => {
       }
 
       if (acao === 'admin-entrega-criar') {
-        const produto = texto(b.produto, 120);
+        const produto = texto(b.produto, 160);
         if (!produto) return enviar(res, 400, { erro: 'Informe o produto.' });
+        if (!texto(b.link, 500) && !texto(b.login, 200) && !texto(b.senha, 200) && !texto(b.instrucoes, 2000)) {
+          return enviar(res, 400, { erro: 'Preencha pelo menos link, login, senha ou instruções da entrega.' });
+        }
         const link = texto(b.link, 500);
         if (link && !/^https?:\/\//i.test(link)) return enviar(res, 400, { erro: 'Link precisa começar com http:// ou https://' });
         const compradorEmail = normEmail(b.compradorEmail);
-        if (compradorEmail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(compradorEmail)) {
+        if (compradorEmail && !EMAIL_OK.test(compradorEmail)) {
           return enviar(res, 400, { erro: 'E-mail do comprador inválido.' });
         }
         let codigo = normCodigo(b.codigo);
@@ -351,7 +420,7 @@ module.exports = async (req, res) => {
           id: crypto.randomBytes(9).toString('hex'),
           produto, link, login: texto(b.login, 200),
           senhaCifrada: cifrar(texto(b.senha, 200)),
-          instrucoes: texto(b.instrucoes, 1000),
+          instrucoes: texto(b.instrucoes, 2000),
           codigoHash: hash, compradorEmail: compradorEmail || null,
           status: 'ativa', criadoEm: new Date().toISOString(), resgatadoEm: null
         };
@@ -370,7 +439,7 @@ module.exports = async (req, res) => {
         else if (decisao === 'reativar') e.status = 'ativa';
         else if (decisao === 'atribuir') {
           const email = normEmail(b.compradorEmail);
-          if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return enviar(res, 400, { erro: 'E-mail inválido.' });
+          if (email && !EMAIL_OK.test(email)) return enviar(res, 400, { erro: 'E-mail inválido.' });
           e.compradorEmail = email || null;
           if (!email) e.resgatadoEm = null;
         } else return enviar(res, 400, { erro: 'Decisão inválida.' });
@@ -394,6 +463,9 @@ module.exports = async (req, res) => {
           if (pedido.status === 'recusado') return enviar(res, 409, { erro: 'Pedido recusado não pode ser entregue.' });
           const link = texto(b.link, 500);
           if (link && !/^https?:\/\//i.test(link)) return enviar(res, 400, { erro: 'Link precisa começar com http:// ou https://' });
+          if (!link && !texto(b.login, 200) && !texto(b.senha, 200) && !texto(b.instrucoes, 2000)) {
+            return enviar(res, 400, { erro: 'Preencha pelo menos link, login, senha ou instruções da entrega.' });
+          }
           let codigo = normCodigo(b.codigo);
           if (!codigo) codigo = 'PVSR-' + crypto.randomBytes(6).toString('hex').toUpperCase();
           if (codigo.length < 6) return enviar(res, 400, { erro: 'Código precisa de pelo menos 6 caracteres.' });
@@ -403,7 +475,7 @@ module.exports = async (req, res) => {
           const entrega = {
             id: crypto.randomBytes(9).toString('hex'), produto: pedido.produto, link,
             login: texto(b.login, 200), senhaCifrada: cifrar(texto(b.senha, 200)),
-            instrucoes: texto(b.instrucoes, 1000), codigoHash: hash,
+            instrucoes: texto(b.instrucoes, 2000), codigoHash: hash,
             compradorEmail: null, status: 'ativa',
             criadoEm: new Date().toISOString(), resgatadoEm: null
           };
@@ -426,6 +498,7 @@ module.exports = async (req, res) => {
         if (!alvo) return enviar(res, 404, { erro: 'Cadastro não encontrado.' });
         alvo.salt = crypto.randomBytes(16).toString('hex');
         alvo.senhaHash = hashSenha(nova, alvo.salt);
+        alvo.sessaoDesde = Date.now();
         await gravarUsuario(alvo);
         return enviar(res, 200, { ok: true });
       }
@@ -434,7 +507,7 @@ module.exports = async (req, res) => {
         if (alvoEmail === eu.email) return enviar(res, 400, { erro: 'Você não pode mudar a própria conta.' });
         const alvo = await lerUsuario(alvoEmail);
         if (!alvo) return enviar(res, 404, { erro: 'Cadastro não encontrado.' });
-        if (decisao === 'revogar') alvo.status = 'revogado';
+        if (decisao === 'revogar') { alvo.status = 'revogado'; alvo.sessaoDesde = Date.now(); }
         else if (decisao === 'autorizar') alvo.status = 'autorizado';
         else return enviar(res, 400, { erro: 'Decisão inválida.' });
         await gravarUsuario(alvo);
@@ -443,6 +516,7 @@ module.exports = async (req, res) => {
     }
     return enviar(res, 400, { erro: 'Ação inválida.' });
   } catch (e) {
+    if (e && e.status) return enviar(res, e.status, { erro: e.message });
     return enviar(res, 500, { erro: 'Erro no servidor. Tente de novo.' });
   }
 };
