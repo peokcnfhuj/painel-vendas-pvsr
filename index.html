@@ -116,14 +116,114 @@ header{align-items:flex-start;text-align:left}
 .entrega b{color:#ffd75e}.entrega .campo{margin-top:8px;color:#dbe6ff;word-break:break-all}
 .entrega a{color:#8fc1ff}.msg{margin-top:10px;color:#ffd75e;min-height:1.2em}
 .admin-item{border-top:1px solid rgba(212,175,55,.25);padding:10px 0;color:#dbe6ff}
-.pedido-status{font-weight:900}.st-pendente{color:#ffd75e}.st-aprovado{color:#8fc1ff}.st-recusado{color:#ff8a8a}.st-entregue{color:#7dff9a}</style><style>nav a{font-size:12px;white-space:nowrap}</style></head><body>
+.pedido-status{font-weight:900}.st-pendente{color:#ffd75e}.st-aprovado{color:#8fc1ff}.st-recusado{color:#ff8a8a}.st-entregue{color:#7dff9a}
+/* ===== v9 acabamento premium: artista + programador ===== */
+:root{--azul:#00c2ff;--azul2:#1e6bff;--ouro:#ffd400;--ouro2:#ffd76a;--texto:#eef4ff;--muted:#a9c6ff;--linha:rgba(0,194,255,.35)}
+html{scroll-padding-top:150px}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--ouro);color:#111}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:3px;border-radius:8px}
+header{box-shadow:0 12px 34px rgba(0,0,0,.35)}
+.logo{font-family:Georgia,"Times New Roman",serif;letter-spacing:.06em}
+.hero{padding-top:clamp(28px,6vw,64px)}
+.hero h1{letter-spacing:-.025em;line-height:.98}
+.hero .lead{font-size:clamp(16px,2.2vw,20px);max-width:68ch}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,212,0,.55);color:var(--ouro2);background:rgba(255,212,0,.08);border-radius:999px;padding:7px 12px;font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ouro);box-shadow:0 0 14px var(--ouro)}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 16px}
+.cta-row .btn{padding:15px 20px;border-radius:14px;font-size:16px}
+.btn{transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.btn:active{transform:translateY(0) scale(.98)}
+.trust{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.trust span{border:1px solid var(--linha);background:rgba(6,18,42,.72);color:#dbeaff;border-radius:999px;padding:8px 12px;font-size:13px;font-weight:700}
+.trust b{color:var(--ouro2)}
+.wrap{width:100%;max-width:1400px;margin-inline:auto;padding:8px 16px 0;position:relative;z-index:1}
+@media(min-width:640px){.wrap{padding-left:28px;padding-right:28px}}
+@media(min-width:1600px){.wrap{max-width:1800px}}
+.steps{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0 6px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{position:relative;border:1px solid var(--linha);border-radius:22px;padding:20px;background:linear-gradient(160deg,rgba(30,107,255,.20),rgba(255,212,0,.05),rgba(4,9,24,.96));overflow:hidden}
+.step::after{content:"";position:absolute;inset:auto -30% -70% auto;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(0,194,255,.28),transparent 68%)}
+.step .num{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-weight:1000;color:#111;background:linear-gradient(135deg,var(--ouro),#fff0b3);box-shadow:0 10px 24px rgba(255,212,0,.28);margin-bottom:12px}
+.step h3{margin:0 0 6px;font-size:20px}.step p{margin:0;color:#c9d9f6;line-height:1.55}
+.chooser{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:none}
+.chooser::-webkit-scrollbar{display:none}
+.chooser button{flex:0 0 auto;border:1px solid rgba(255,212,0,.5);background:rgba(255,212,0,.08);color:#ffe9a8;border-radius:999px;padding:11px 15px;font-weight:900;cursor:pointer;transition:transform .18s,background .18s}
+.chooser button:hover{transform:translateY(-2px);background:rgba(255,212,0,.18)}
+.feature{display:grid;grid-template-columns:1fr;overflow:hidden;border:1px solid rgba(255,212,0,.55);border-radius:28px;background:linear-gradient(150deg,rgba(255,212,0,.14),rgba(30,107,255,.20) 45%,#040918);box-shadow:0 26px 60px rgba(0,0,0,.5)}
+@media(min-width:900px){.feature{grid-template-columns:1.05fr .95fr}.feature img{height:100%}}
+.feature img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;display:block}
+.feature .fbody{padding:clamp(20px,4vw,38px)}
+.feature h2{font-size:clamp(30px,5vw,52px);line-height:1.02;margin:8px 0 12px;text-transform:uppercase;font-style:italic}
+.feature h2 span{color:var(--ouro)}
+.feature p{color:#d7e5ff;line-height:1.65;font-size:clamp(15px,2vw,18px)}
+.feature ul{margin:16px 0;padding:0;list-style:none;display:grid;gap:10px}
+.feature li{color:#eef4ff;line-height:1.45;padding-left:30px;position:relative}
+.feature li::before{content:"✓";position:absolute;left:0;top:0;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;background:var(--ouro);color:#111;font-weight:1000;font-size:13px}
+.card{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;animation:card-in .45s ease both}
+.card:hover{transform:translateY(-4px);border-color:rgba(255,212,0,.65);box-shadow:0 24px 52px rgba(0,0,0,.62),0 0 0 1px rgba(255,212,0,.12) inset}
+.card .art{transition:transform .5s ease}.card:hover .art{transform:scale(1.035)}
+@keyframes card-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.paraquem{color:#9fd0ff!important;font-size:14px!important}
+.recebe{margin-top:12px;border:1px solid rgba(255,212,0,.35);background:rgba(255,212,0,.07);border-radius:14px;padding:11px 13px;color:#ffeec0;line-height:1.5;font-size:14px}
+.recebe b{color:var(--ouro2)}
+.faq{display:grid;gap:10px}
+@media(min-width:900px){.faq{grid-template-columns:1fr 1fr}}
+.faq details{border:1px solid var(--linha);border-radius:18px;background:linear-gradient(160deg,rgba(30,107,255,.16),#040918);padding:16px 18px}
+.faq summary{cursor:pointer;font-weight:900;font-size:17px;line-height:1.35}
+.faq summary::marker{color:var(--ouro)}
+.faq p{color:#c9d9f6;line-height:1.6;margin:10px 0 0}
+.finalcta{margin-top:28px;text-align:center;border:1px solid rgba(255,212,0,.55);border-radius:28px;padding:clamp(24px,5vw,44px);background:radial-gradient(600px 260px at 50% -80px,rgba(255,212,0,.28),transparent),linear-gradient(160deg,rgba(30,107,255,.24),#040918)}
+.finalcta h2{font-size:clamp(28px,5vw,48px);margin:0 0 10px;text-transform:uppercase;font-style:italic}
+.finalcta p{color:#d7e5ff;line-height:1.6;max-width:62ch;margin:0 auto}
+.finalcta .cta-row{justify-content:center}
+nav{overflow-x:auto;justify-content:flex-start;gap:22px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+@media(min-width:700px){nav{justify-content:center}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style><style>nav a{font-size:12px;white-space:nowrap}</style></head><body>
 <header><div class="logo">PVSR <b>HOLDING TECH</b> BUY</div><div class="sub">Painel de Vendas · catálogo oficial de divulgação</div></header>
-<div class="hero"><h1>Todos os projetos.<br><span>Um só painel.</span></h1>
-<p>Catálogo de venda e divulgação da PVSR HOLDING TECH: livros, apps e jogos pagos ou por anúncios, jornais gratuitos e o ecossistema gratuito. Toque em <b>Pedir</b> pra fazer seu pedido pelo painel, ou em <b>Divulgar</b> e copie o post pronto pra WhatsApp ou Instagram.</p>
+<div class="hero"><div class="eyebrow">Catálogo oficial PVSR</div><h1>Todos os projetos.<br><span>Um só painel.</span></h1>
+<p class="lead">Livros, apps, jogos e jornais da <b>PVSR HOLDING TECH</b> num lugar só. Veja o que é cada projeto, para quem ele serve e o que você recebe — depois peça pelo painel e acompanhe tudo na sua conta.</p>
+<div class="cta-row"><a class="btn open" href="#catalogo">Ver o catálogo</a><a class="btn share" href="#destaque-casal">Jogo de casal personalizado</a><a class="btn copy" href="#como-funciona">Como funciona</a></div>
+<div class="trust"><span><b>Pedido</b> pelo painel</span><span><b>Código</b> de resgate na sua conta</span><span><b>Jornais</b> gratuitos</span><span><b>Post pronto</b> pra divulgar</span></div>
 <div class="stats"><div class="stat"><b id="total">0</b><span>projetos</span></div><div class="stat"><b id="free">0</b><span>gratuitos</span></div><div class="stat"><b id="paid">0</b><span>pagos ou anúncios</span></div><div class="stat"><b>5</b><span>em andamento</span></div><div class="stat"><b>1 toque</b><span>post pronto</span></div></div></div>
-<img class="heroart" src="artes/hero.jpg" alt="Arte espacial azul e dourada PVSR"></div><div class="controls"><input id="q" type="search" placeholder="Buscar projeto… ex.: Bune, jornal, logística">
+<img class="heroart" src="artes/hero.jpg" alt="Arte espacial azul e dourada PVSR"></div>
+<div class="wrap" id="como-funciona"><section class="reveal"><h2 class="sec">Como <span>funciona</span></h2>
+<div class="steps">
+<div class="step"><div class="num">1</div><h3>Escolha sem dúvida</h3><p>Use a busca ou os atalhos abaixo. Cada card explica o que é, para quem serve e o que você recebe. Selo verde é gratuito; selo dourado é pago ou por anúncios.</p></div>
+<div class="step"><div class="num">2</div><h3>Faça o pedido</h3><p>Toque em <b>Pedir</b>, crie sua conta e envie nome e contato. O pedido cai no atendimento e o status fica visível em <b>Meus pedidos</b>.</p></div>
+<div class="step"><div class="num">3</div><h3>Resgate e acesse</h3><p>Quando for entregue, seu código aparece no painel. Cole em <b>Minhas compras</b> e veja link, login e senha guardados na sua conta.</p></div>
+</div>
+<div class="chooser" aria-label="Atalhos por interesse">
+<button onclick="painelAtalho('casal')">💛 Quero presentear</button>
+<button onclick="painelAtalho('livro')">📚 Quero ler</button>
+<button onclick="painelAtalho('jogo')">🎮 Quero jogar</button>
+<button onclick="painelAtalho('gratis')">✅ Quero gratuito</button>
+<button onclick="painelAtalho('app')">📱 Quero app</button>
+<button onclick="painelAtalho('todos')">Ver tudo</button>
+</div></section></div>
+<div class="controls"><input id="q" type="search" placeholder="Buscar… ex.: jogo de casal, Bune, jornal, música">
 <div class="chips" id="chips"></div></div>
 <main>
+
+<section id="destaque-casal" class="reveal"><h2 class="sec">Presente que vira <span>história jogável</span></h2>
+<div class="feature"><img src="artes/p20.jpg" alt="Arte de divulgação do jogo de casal personalizado">
+<div class="fbody"><div class="cat">Jogo de casal · sob encomenda</div>
+<h2>A história de vocês, <span>em fases</span></h2>
+<p>É um jogo personalizado feito a partir da história real do casal: como se conheceram, conversas, encontros, presentes e momentos que só vocês viveram viram fases para jogar no celular, pelo link.</p>
+<ul>
+<li><b>Feito pra vocês:</b> personagens e cenários inspirados no casal e nos lugares da história.</li>
+<li><b>Pra presentear:</b> aniversário de namoro, pedido, reconciliação ou só pra surpreender.</li>
+<li><b>Pra jogar fácil:</b> abre no celular, sem instalar, e a pessoa avança fase a fase revivendo a história.</li>
+<li><b>Como encomendar:</b> toque em Pedir e conte a história na observação — quanto mais detalhe, mais pessoal fica.</li>
+</ul>
+<div class="cta-row"><button class="btn share" onclick="painelEscolherPedido('Jogos de casal e mundos 3D')">Pedir meu jogo de casal</button><button class="btn copy" onclick="copy(postCasal)">Copiar post pra divulgar</button></div>
+<p style="font-size:14px">Preço e prazo são combinados no atendimento, conforme o tamanho da história. Nada é cobrado pelo painel sem você confirmar antes.</p>
+</div></div></section>
 <section id="catalogo"><h2 class="sec">Catálogo <span>de venda</span></h2><div class="grid" id="grid"></div><p id="empty" style="display:none;color:#cbbd93">Nada encontrado. Tenta outra palavra.</p></section>
 
 <section id="andamento"><h2 class="sec">Projetos <span>em andamento</span></h2><p style="color:#c9d9f6">O que está nascendo na PVSR HOLDING TECH. Sem link e sem preço por enquanto — acompanha aqui e chama no atendimento pra entrar na lista.</p><div class="grid" id="grid-andamento"></div></section>
@@ -162,30 +262,45 @@ header{align-items:flex-start;text-align:left}
 <div id="admin-pedidos"></div><div id="admin-lista"></div>
 </div>
 </section>
+
+<section id="ajuda" class="reveal"><h2 class="sec">Perguntas <span>frequentes</span></h2>
+<div class="faq">
+<details><summary>Como eu compro pelo painel?</summary><p>Escolha o projeto, toque em <b>Pedir</b>, crie sua conta e envie o pedido com nome e contato. Você acompanha o status em Meus pedidos: aguardando, aprovado, recusado ou entregue.</p></details>
+<details><summary>Como recebo meu acesso?</summary><p>Na entrega, um código de resgate aparece no seu pedido. Cole o código em <b>Minhas compras</b> e o acesso fica guardado na sua conta: link do site/app, login, senha e instruções.</p></details>
+<details><summary>O que é gratuito e o que é pago?</summary><p>Os jornais e a PVSR Logística são gratuitos. O restante do catálogo é pago ou sustentado por anúncios. O selo de cada card mostra isso antes de você pedir.</p></details>
+<details><summary>Onde vejo o preço?</summary><p>Preço e condições são passados no atendimento, depois do pedido e antes de qualquer confirmação. Assim você só fecha se fizer sentido pra você.</p></details>
+<details><summary>Como encomendo o jogo de casal?</summary><p>Toque em Pedir no jogo de casal e conte a história na observação: como se conheceram, momentos marcantes, lugares e o que quer no final. O atendimento combina preço e prazo com você.</p></details>
+<details><summary>Por que as Bibliotecas são fechadas?</summary><p>É acervo próprio, não aberto ao público. Você solicita acesso ou compra pelo pedido no painel e recebe seu código de resgate.</p></details>
+<details><summary>Posso divulgar os projetos?</summary><p>Pode. Cada card tem o botão <b>Divulgar</b>, que copia um post pronto pra WhatsApp ou Instagram, com descrição e link quando houver.</p></details>
+<details><summary>E os projetos em andamento?</summary><p>São o que está nascendo na PVSR, como o Arcanum Astroflow Jornal, com lançamento marcado para <b>23/12/2026</b>. Faça o pedido pra entrar na lista e ser avisado.</p></details>
+</div>
+<div class="finalcta"><h2>Pronto pra escolher?</h2><p>Comece pelo gratuito, presenteie com um jogo de casal ou peça o projeto que combina com você. Seu pedido e seu acesso ficam organizados num lugar só.</p>
+<div class="cta-row"><a class="btn open" href="#catalogo">Ver o catálogo</a><a class="btn share" href="#minhas-compras">Fazer um pedido</a></div></div>
+</section>
 <section id="posts"><h2 class="sec">Posts <span>prontos</span></h2><div id="postlist"></div></section>
 </main>
 <footer>PVSR HOLDING TECH BUY · por Pedro Reis<br>Jornais e Logística são gratuitos. O resto é pago ou por anúncios — preço e condições no atendimento.</footer>
-<nav><a href="#catalogo">Catálogo</a><a href="#andamento">Andamento</a><a href="#minhas-compras">Pedidos</a><a href="#posts">Posts</a><a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">Topo</a></nav>
+<nav><a href="#catalogo">Catálogo</a><a href="#como-funciona">Como funciona</a><a href="#andamento">Andamento</a><a href="#minhas-compras">Pedidos</a><a href="#ajuda">Ajuda</a><a href="#posts">Posts</a><a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">Topo</a></nav>
 <div class="toast" id="toast">Post copiado!</div>
 <script>
 const P=[
-{n:"Arcanum Academy",c:"Livros",s:"No ar",d:"Plataforma de livros e estudos arcanos, com biblioteca, sala de leitura e livros 3D que giram e abrem na tela.",u:"https://arcanumacadamy.sbs/",a:0,t:"Pago ou anúncios"},
-{n:"Arcanum SBS",c:"Livros",s:"Autorizado",d:"Biblioteca Page Turner: milhares de livros, leitor completo e livros 3D que giram, param na mão e abrem ali mesmo.",u:"https://www.arcanum.sbs",a:1,t:"Pago ou anúncios"},
-{n:"Arcanum Lernomand",c:"Livros",s:"Autorizado",d:"Projeto Arcanum Lernomand autorizado para divulgação pela PVSR HOLDING TECH. Chama no atendimento pra saber mais.",u:"",a:2,t:"Pago ou anúncios"},
-{n:"Poro Play — IPTV",c:"Apps",s:"Autorizado",d:"IPTV Poro Play vendido pela PVSR: catálogo de filmes, séries e TV ao vivo, sinal liberado na gestão após ativação.",u:"",a:3,t:"Pago ou anúncios"},
-{n:"Zapp",c:"Apps",s:"Autorizado",d:"Zapp autorizado para divulgação e venda pela PVSR HOLDING TECH. Chama no atendimento pra saber mais.",u:"",a:4,t:"Pago ou anúncios"},
-{n:"Ritual de Riqueza — Bune",c:"Livros",s:"No ar",d:"Livro premium de 71 páginas + site com leitor completo: sigilo, enn palavra por palavra e ritual passo a passo.",u:"https://ritual-de-riqueza-bune.vercel.app/",a:5,t:"Pago ou anúncios"},
-{n:"Ritual de Sitri — Magnetismo",c:"Livros",s:"No ar",d:"Livro premium de 71 páginas + site com leitor completo: magnetismo amoroso e sexual, passo a passo sem subentendido.",u:"https://ritual-de-sitri-magnetismo.vercel.app/",a:6,t:"Pago ou anúncios"},
-{n:"Bibliotecas Arcanum — livros fechados",c:"Livros",s:"Acesso fechado",d:"Livros próprios das Bibliotecas Arcanum, acervo fechado: não é aberto ao público. Solicite acesso ou compre pelo pedido aqui no painel e receba seu código de resgate.",u:"",a:7,t:"Pago ou anúncios"},
-{n:"PVSR Play",c:"Apps",s:"No ar",d:"IPTV com catálogo público de filmes, séries e TV ao vivo. Sinal liberado na gestão após ativação.",u:"",a:8,t:"Pago ou anúncios"},
-{n:"PVSR Music",c:"Apps",s:"No ar",d:"App de música Android e web, fundo preto espacial, feito pra ouvir sem complicação.",u:"https://pvsr-music-web.vercel.app",a:9,t:"Pago ou anúncios"},
-{n:"PVSR Logística",c:"Apps",s:"No ar",d:"Parte do ecossistema PVSR para identificar e rastrear compras e encomendas. Não se paga: é o apoio gratuito das suas compras.",u:"https://pvsr-logistica.vercel.app",a:10,t:"Ecossistema gratuito"},
-{n:"PVSR INVEST",c:"Jornais",s:"Diário",d:"Jornal gratuito: relatório diário de investimentos e negócios, com série de educação financeira.",u:"https://jornal-pvsr-invest.vercel.app/",a:11,t:"Jornal gratuito"},
-{n:"Arcanum Jornal",c:"Jornais",s:"2x ao dia",d:"Jornal gratuito de ocultismo e astrologia, edições novas duas vezes por dia, leitura no celular.",u:"https://arcanum-jornal.vercel.app/",a:12,t:"Jornal gratuito"},
-{n:"Arcanum Astroflow Jornal",c:"Jornais",s:"No ar",d:"Jornal gratuito de numerologia e astrologia, com conta, progresso salvo, Cosmos 3D, lua 3D e imersão interativa.",u:"https://arcanum-astroflow-jornal.vercel.app/",a:13,t:"Jornal gratuito"},
-{n:"ars'goetia Reino das sombras",c:"Jogos",s:"Em teste",d:"Jogo 2D de aventura sombria com daemons, poderes, moedas coletáveis e chefões por fase.",u:"https://pedro-alice.vercel.app/goetia-fase5/",a:18,t:"Pago ou anúncios"},
-{n:"O Cartógrafo do Nevoeiro",c:"Jogos",s:"Em teste",d:"Jogo de mistério e exploração: arquivo infinito, espelhos-porta e objetivos por sala.",u:"https://o-cartografo-do-nevoeiro.vercel.app/",a:19,t:"Pago ou anúncios"},
-{n:"Jogos de casal e mundos 3D",c:"Jogos",s:"Sob encomenda",d:"Jogos personalizados de casal e mundos 3D interativos feitos sob medida pra presentear.",u:"",a:20,t:"Pago ou anúncios"}
+{n:"Arcanum Academy",c:"Livros",s:"No ar",d:"Plataforma de estudos arcanos: biblioteca, sala de leitura e livros 3D que giram na tela e abrem ali mesmo pra ler.",q:"Pra quem quer estudar ocultismo com tudo organizado num lugar só.",b:"Acesso à plataforma e à sala de leitura, conforme o plano combinado.",u:"https://arcanumacadamy.sbs/",a:0,t:"Pago ou anúncios"},
+{n:"Arcanum SBS",c:"Livros",s:"Autorizado",d:"Biblioteca digital Page Turner: catálogo grande de livros, leitor completo e livro 3D que gira, para na mão e abre na mesma tela.",q:"Pra quem lê muito no celular e quer uma biblioteca bonita e rápida.",b:"Acesso à biblioteca e ao leitor, conforme o plano combinado.",u:"https://www.arcanum.sbs",a:1,t:"Pago ou anúncios"},
+{n:"Arcanum Lernomand",c:"Livros",s:"Autorizado",d:"Projeto Arcanum autorizado para divulgação e venda pela PVSR HOLDING TECH.",q:"Pra quem acompanha os projetos Arcanum e quer saber primeiro.",b:"Detalhes completos no atendimento, antes de você confirmar qualquer compra.",u:"",a:2,t:"Pago ou anúncios"},
+{n:"Poro Play — IPTV",c:"Apps",s:"Autorizado",d:"Serviço de IPTV vendido pela PVSR: catálogo de filmes, séries e TV ao vivo para assistir no aparelho compatível.",q:"Pra quem quer filme, série e TV num catálogo só.",b:"Sinal liberado na gestão depois da ativação combinada no atendimento.",u:"",a:3,t:"Pago ou anúncios"},
+{n:"Zapp",c:"Apps",s:"Autorizado",d:"Produto autorizado para divulgação e venda pela PVSR HOLDING TECH.",q:"Pra quem quer conhecer a novidade pelo atendimento oficial.",b:"Detalhes completos no atendimento, antes de você confirmar qualquer compra.",u:"",a:4,t:"Pago ou anúncios"},
+{n:"Ritual de Riqueza — Bune",c:"Livros",s:"No ar",d:"Livro premium de 71 páginas sobre o ritual de riqueza com Bune, mais site com leitor completo: biografia, sigilo, enn palavra por palavra e passo a passo sem subentendido.",q:"Pra quem quer aprender e fazer o ritual por conta própria, com tudo explicado.",b:"Livro + site com leitor, zoom, progresso salvo e acesso pela sua conta.",u:"https://ritual-de-riqueza-bune.vercel.app/",a:5,t:"Pago ou anúncios"},
+{n:"Ritual de Sitri — Magnetismo",c:"Livros",s:"No ar",d:"Livro premium de 71 páginas sobre magnetismo amoroso e sexual com Sitri, mais site com leitor completo: sigilo, enn palavra por palavra e passo a passo completo.",q:"Pra quem quer estudar o ritual com fundamento e fazer por conta própria.",b:"Livro + site com leitor, zoom, progresso salvo e acesso pela sua conta.",u:"https://ritual-de-sitri-magnetismo.vercel.app/",a:6,t:"Pago ou anúncios"},
+{n:"Bibliotecas Arcanum — livros fechados",c:"Livros",s:"Acesso fechado",d:"Livros próprios das Bibliotecas Arcanum. O acervo é fechado, não fica aberto ao público: você solicita acesso ou compra e recebe seu código.",q:"Pra quem quer o acervo próprio da PVSR, com acesso controlado.",b:"Código de resgate pra liberar seu acesso aqui no painel.",u:"",a:7,t:"Pago ou anúncios"},
+{n:"PVSR Play",c:"Apps",s:"No ar",d:"IPTV da PVSR com catálogo público de filmes, séries e TV ao vivo: você vê o catálogo antes e o sinal é liberado depois da ativação.",q:"Pra quem quer entretenimento completo com atendimento da PVSR.",b:"Sinal liberado na gestão após a ativação combinada.",u:"",a:8,t:"Pago ou anúncios"},
+{n:"PVSR Music",c:"Apps",s:"No ar",d:"App de música para Android e web, com visual preto espacial, feito pra abrir e ouvir sem complicação.",q:"Pra quem quer música no celular com visual premium.",b:"Acesso ao app/web, conforme o plano combinado.",u:"https://pvsr-music-web.vercel.app",a:9,t:"Pago ou anúncios"},
+{n:"PVSR Logística",c:"Apps",s:"No ar",d:"Ferramenta gratuita do ecossistema PVSR para identificar e rastrear compras e encomendas ligadas aos seus pedidos.",q:"Pra quem comprou e quer acompanhar a entrega sem pagar nada por isso.",b:"Uso gratuito, como apoio das suas compras.",u:"https://pvsr-logistica.vercel.app",a:10,t:"Ecossistema gratuito"},
+{n:"PVSR INVEST",c:"Jornais",s:"Diário",d:"Jornal gratuito de investimentos e negócios: relatório diário e série de educação financeira, em linguagem direta.",q:"Pra quem quer entender dinheiro e mercado todo dia, sem pagar.",b:"Leitura gratuita das edições e da série de educação.",u:"https://jornal-pvsr-invest.vercel.app/",a:11,t:"Jornal gratuito"},
+{n:"Arcanum Jornal",c:"Jornais",s:"2x ao dia",d:"Jornal gratuito de ocultismo e astrologia, com edições novas duas vezes por dia e leitura feita pro celular.",q:"Pra quem gosta do tema e quer conteúdo novo todo dia.",b:"Leitura gratuita, com edição de manhã e de noite.",u:"https://arcanum-jornal.vercel.app/",a:12,t:"Jornal gratuito"},
+{n:"Arcanum Astroflow Jornal",c:"Jornais",s:"No ar",d:"Jornal gratuito de numerologia e astrologia, com conta, progresso salvo, Cosmos 3D, lua 3D e cenas interativas.",q:"Pra quem quer astrologia e numerologia de um jeito visual e interativo.",b:"Leitura gratuita, com conta e progresso salvos.",u:"https://arcanum-astroflow-jornal.vercel.app/",a:13,t:"Jornal gratuito"},
+{n:"ars'goetia Reino das sombras",c:"Jogos",s:"Em teste",d:"Jogo 2D de aventura sombria: você explora fases, enfrenta inimigos e chefões, usa poderes de daemons e coleta moedas.",q:"Pra quem curte jogo de aventura com clima de Goetia.",b:"Acesso ao jogo conforme a fase e o plano combinados.",u:"https://pedro-alice.vercel.app/goetia-fase5/",a:18,t:"Pago ou anúncios"},
+{n:"O Cartógrafo do Nevoeiro",c:"Jogos",s:"Em teste",d:"Jogo de mistério e exploração: arquivo infinito, salas com objetivos, espelhos que viram porta e segredos pra desvendar.",q:"Pra quem gosta de explorar, pensar e avançar sala a sala.",b:"Acesso ao jogo conforme a fase e o plano combinados.",u:"https://o-cartografo-do-nevoeiro.vercel.app/",a:19,t:"Pago ou anúncios"},
+{n:"Jogos de casal e mundos 3D",c:"Jogos",s:"Sob encomenda",d:"Jogo personalizado com a história real do casal em fases jogáveis no celular, e mundos 3D interativos feitos sob medida.",q:"Pra presentear namorada, namorado ou esposa com algo que só vocês viveram.",b:"Jogo feito pra vocês, entregue por link pra jogar no celular.",u:"",a:20,t:"Pago ou anúncios"}
 ];
 const cats=["Todos","Pago ou anúncios","Jornal gratuito","Ecossistema gratuito"];let cat="Todos";
 const chips=document.getElementById('chips'),grid=document.getElementById('grid'),q=document.getElementById('q');
@@ -194,13 +309,13 @@ document.getElementById('free').textContent=P.filter(p=>p.t!=='Pago ou anúncios
 cats.forEach(c=>{const b=document.createElement('button');b.className='chip'+(c==='Todos'?' on':'');b.textContent=c;b.onclick=()=>{cat=c;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));render()};chips.appendChild(b)});
 
 function art(p){return '<img class="art" loading="lazy" src="artes/p'+p.a+'.jpg" alt="Arte de divulgação '+p.n+'">'}
-function post(p){return "🔥 "+p.n+" — PVSR HOLDING TECH\n"+(p.t==="Pago ou anúncios"?"💎 Pago ou por anúncios":"✅ Gratuito — "+p.t)+"\n\n"+p.d+(p.u?"\n\n👉 Acessa aqui: "+p.u:"\n\n👉 Chama no atendimento pra saber mais.")+"\n\n#PVSR #PVSRHoldingTech"}
+function post(p){return "🔥 "+p.n+" — PVSR HOLDING TECH\n"+(p.t==="Pago ou anúncios"?"💎 Pago ou por anúncios":"✅ Gratuito — "+p.t)+"\n\n"+p.d+(p.q?"\n"+p.q:"")+(p.b?"\n🎁 Você recebe: "+p.b:"")+(p.u?"\n\n👉 Acessa aqui: "+p.u:"\n\n👉 Chama no atendimento pra saber mais.")+"\n\n#PVSR #PVSRHoldingTech"}
 async function copy(t){try{await navigator.clipboard.writeText(t)}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}const el=document.getElementById('toast');el.style.display='block';setTimeout(()=>el.style.display='none',1800)}
 const groups=[["Pago ou anúncios","Pagos ou por anúncios","Produtos e serviços de venda da PVSR, ou sustentados por anúncios."],["Jornal gratuito","Jornais gratuitos","Não se paga: leitura livre pra todo mundo."],["Ecossistema gratuito","Ecossistema gratuito","Apoio gratuito das suas compras — não se paga."]];
-function card(p){return '<article class="card">'+art(p)+'<div class="body"><div class="cat">'+p.c+'</div><h2>'+p.n+'</h2><div><span class="status'+(p.s==='Em teste'?' wait':'')+'">'+p.s+'</span><span class="tipo'+(p.t==='Pago ou anúncios'?'':' free')+'">'+(p.t==='Pago ou anúncios'?'Pago ou anúncios':'Gratuito')+'</span></div><p>'+p.d+'</p><div class="row">'
+function card(p){return '<article class="card">'+art(p)+'<div class="body"><div class="cat">'+p.c+'</div><h2>'+p.n+'</h2><div><span class="status'+(p.s==='Em teste'?' wait':'')+'">'+p.s+'</span><span class="tipo'+(p.t==='Pago ou anúncios'?'':' free')+'">'+(p.t==='Pago ou anúncios'?'Pago ou anúncios':'Gratuito')+'</span></div><p>'+p.d+'</p>'+(p.q?'<p class="paraquem">'+p.q+'</p>':'')+(p.b?'<div class="recebe"><b>Você recebe:</b> '+p.b+'</div>':'')+'<div class="row">'
 +(p.u?'<a class="btn open" href="'+p.u+'" target="_blank" rel="noopener">Abrir</a>':'')
 +'<button class="btn" onclick="painelEscolherPedido(\''+p.n.replace(/'/g,"\\'")+'\')">Pedir</button><button class="btn share" data-i="'+P.indexOf(p)+'">Divulgar</button></div></div></article>'}
-function render(){const term=q.value.toLowerCase().trim();const match=p=>(!term||(p.n+' '+p.d+' '+p.c+' '+p.t).toLowerCase().includes(term));
+function render(){const term=q.value.toLowerCase().trim();const match=p=>(!term||(p.n+' '+p.d+' '+(p.q||'')+' '+(p.b||'')+' '+p.c+' '+p.t).toLowerCase().includes(term));
 let html='',count=0;
 groups.forEach(g=>{if(cat!=='Todos'&&cat!==g[0])return;const list=P.filter(p=>p.t===g[0]&&match(p));if(!list.length)return;count+=list.length;
 html+='<h3 class="grouphead">'+g[1].replace(/(gratuitos|gratuito|anúncios)/i,'<span>$1</span>')+'<small>'+g[2]+'</small></h3>'+list.map(card).join('')});
@@ -209,14 +324,14 @@ document.getElementById('empty').style.display=count?'none':'block';
 grid.querySelectorAll('.share').forEach(b=>b.onclick=()=>copy(post(P[+b.dataset.i])))}
 q.oninput=render;render();
 const AND=[
-{n:"Atlas",c:"Em andamento",s:"Em andamento",d:"Projeto Atlas em construção na PVSR HOLDING TECH. Em breve mais detalhes aqui no painel.",a:20},
-{n:"Arcanum Astroflow Jornal",c:"Jornais",s:"Lançamento 23/12/2026",d:"Jornal de numerologia e astrologia com Cosmos 3D, lua 3D e imersão interativa. Lançamento marcado para 23/12/2026.",a:13},
-{n:"Cria Vídeo",c:"Em andamento",s:"Em andamento",d:"Criador de vídeo da PVSR em construção: vídeo a partir de texto e imagem, direto do celular.",a:8},
-{n:"Engineer — construtor de app por IA",c:"Em andamento",s:"Em andamento",d:"Construtor de aplicativos por inteligência artificial em construção: descreve a ideia e a IA monta o app.",a:16},
-{n:"Nimbo Drive",c:"Em andamento",s:"Em andamento",d:"Nuvem de arquivos Nimbo Drive em construção, parte do ecossistema PVSR.",a:10}
+{n:"Atlas",c:"Em andamento",s:"Em andamento",d:"Projeto Atlas em construção na PVSR HOLDING TECH. Os detalhes serão anunciados aqui no painel.",q:"Pra quem quer acompanhar o lançamento desde o começo.",b:"Pedido pra entrar na lista e ser avisado.",a:20},
+{n:"Arcanum Astroflow Jornal",c:"Jornais",s:"Lançamento 23/12/2026",d:"Jornal de numerologia e astrologia com Cosmos 3D, lua 3D e imersão interativa. Lançamento marcado para 23/12/2026.",q:"Pra quem quer astrologia visual, com conta e progresso.",b:"Pedido pra entrar na lista do lançamento.",a:13},
+{n:"Cria Vídeo",c:"Em andamento",s:"Em andamento",d:"Criador de vídeo da PVSR em construção: a ideia é gerar vídeo a partir de texto e imagem, direto do celular.",q:"Pra quem cria conteúdo e quer vídeo sem programa pesado.",b:"Pedido pra entrar na lista e ser avisado.",a:8},
+{n:"Engineer — construtor de app por IA",c:"Em andamento",s:"Em andamento",d:"Construtor de aplicativos por inteligência artificial em construção: você descreve a ideia e a IA ajuda a montar o app.",q:"Pra quem tem ideia de app e não programa.",b:"Pedido pra entrar na lista e ser avisado.",a:16},
+{n:"Nimbo Drive",c:"Em andamento",s:"Em andamento",d:"Nuvem de arquivos Nimbo Drive em construção, parte do ecossistema PVSR para guardar e acessar seus arquivos.",q:"Pra quem quer seus arquivos organizados na nuvem PVSR.",b:"Pedido pra entrar na lista e ser avisado.",a:10}
 ];
 function postAnd(p){return "🚀 Em andamento na PVSR HOLDING TECH: "+p.n+"\n\n"+p.d+"\n\n👉 Acompanha no Painel de Vendas PVSR e chama no atendimento pra entrar na lista.\n\n#PVSR #PVSRHoldingTech"}
-document.getElementById('grid-andamento').innerHTML=AND.map((p,i)=>'<article class="card">'+art(p)+'<div class="body"><div class="cat">'+p.c+'</div><h2>'+p.n+'</h2><div><span class="status wait">'+p.s+'</span><span class="tipo">Em andamento</span></div><p>'+p.d+'</p><div class="row"><button class="btn" onclick="painelEscolherPedido(\''+p.n+'\')">Pedir</button><button class="btn share" data-and="'+i+'">Divulgar</button></div></div></article>').join('');
+document.getElementById('grid-andamento').innerHTML=AND.map((p,i)=>'<article class="card">'+art(p)+'<div class="body"><div class="cat">'+p.c+'</div><h2>'+p.n+'</h2><div><span class="status wait">'+p.s+'</span><span class="tipo">Em andamento</span></div><p>'+p.d+'</p>'+(p.q?'<p class="paraquem">'+p.q+'</p>':'')+(p.b?'<div class="recebe"><b>Você recebe:</b> '+p.b+'</div>':'')+'<div class="row"><button class="btn" onclick="painelEscolherPedido(\''+p.n+'\')">Pedir</button><button class="btn share" data-and="'+i+'">Divulgar</button></div></div></article>').join('');
 document.querySelectorAll('[data-and]').forEach(b=>b.onclick=()=>copy(postAnd(AND[+b.dataset.and])));
 
 const posts=[
@@ -226,10 +341,22 @@ const posts=[
 "📰 Jornais GRATUITOS, todo dia tem edição nova: Arcanum Jornal, Astroflow e PVSR INVEST.\n\nOcultismo, astrologia e investimentos direto no seu celular, sem pagar.",
 "🚀 Projetos em andamento na PVSR HOLDING TECH:\n\nAtlas · Arcanum Astroflow Jornal (lançamento 23/12/2026) · Cria Vídeo · Engineer, construtor de app por IA · Nimbo Drive.\n\nAcompanha no painel e chama no atendimento pra entrar na lista.\n\n#PVSR #PVSRHoldingTech",
 "📚 Bibliotecas Arcanum: livros próprios, acervo fechado.\n\nSolicita acesso ou compra pelo pedido no Painel de Vendas PVSR e recebe seu código de resgate.",
+"💛 Jogo de casal personalizado PVSR: a história de vocês em fases jogáveis no celular, pelo link.\n\nEncomenda pelo Painel de Vendas PVSR e conta a história no pedido.",
 "✅ Logística PVSR é gratuita: faz parte do ecossistema pra você identificar e rastrear suas compras.\n\n👉 pvsr-logistica.vercel.app"
 ];
 document.getElementById('postlist').innerHTML=posts.map((t,i)=>'<div class="post">'+t+'<div class="row"><button class="btn copy" data-p="'+i+'">Copiar post</button></div></div>').join('');
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>copy(posts[+b.dataset.p]));
+
+const postCasal="💛 Já pensou a história de vocês virar um jogo?\n\nJogo de casal personalizado PVSR: como se conheceram, encontros e momentos marcantes viram fases pra jogar no celular, pelo link.\n\n🎁 Um presente que só vocês viveram. Encomenda pelo Painel de Vendas PVSR e conta a história no pedido.\n\n#PVSR #PVSRHoldingTech";
+function painelAtalho(tipo){
+  const mapa={casal:['Todos','casal'],livro:['Todos','livro'],jogo:['Todos','jogo'],gratis:['Jornal gratuito',''],app:['Todos','app'],todos:['Todos','']};
+  const m=mapa[tipo]||mapa.todos; cat=m[0]; q.value=m[1];
+  document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.textContent===cat));
+  render();
+  document.getElementById(tipo==='casal'?'destaque-casal':'catalogo').scrollIntoView({behavior:'smooth'});
+}
+const revealObs=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');revealObs.unobserve(e.target)}}),{threshold:.08}):null;
+document.querySelectorAll('.reveal').forEach(el=>revealObs?revealObs.observe(el):el.classList.add('in'));
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 <script>
