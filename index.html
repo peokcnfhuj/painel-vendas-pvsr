@@ -104,19 +104,68 @@ header{align-items:flex-start;text-align:left}
 @media(min-width:1024px){.heroart{margin-left:max(28px,calc((100% - 1400px)/2 + 28px))!important;width:min(1344px,calc(100% - 56px))}}
 @media(min-width:1600px){.heroart{margin-left:max(28px,calc((100% - 1800px)/2 + 28px))!important}}
 @media(max-width:380px){.heroart{margin-left:14px!important;margin-right:14px!important;width:calc(100% - 28px)}}
-</style></head><body>
+</style>
+<style>
+.conta{background:linear-gradient(160deg,rgba(20,40,90,.55),rgba(10,14,30,.9));border:1px solid rgba(212,175,55,.45);border-radius:18px;padding:18px;margin-top:8px}
+.conta h3{margin:0 0 6px;color:#ffd75e}.conta p{color:#c9d6f2;margin:0 0 12px}
+.conta .row{display:flex;flex-wrap:wrap;gap:10px}.conta input,.conta textarea,.conta select{flex:1 1 200px;min-width:0;max-width:100%;box-sizing:border-box;background:#0a1024;color:#fff;border:1px solid rgba(120,160,255,.4);border-radius:12px;padding:12px;font-size:16px}
+.btn{background:linear-gradient(180deg,#ffd75e,#d4af37);color:#111;border:0;border-radius:12px;padding:12px 18px;font-weight:800;cursor:pointer}
+.btn2{background:transparent;color:#ffd75e;border:1px solid rgba(212,175,55,.6);border-radius:12px;padding:12px 18px;font-weight:700;cursor:pointer}
+.btn-danger{background:transparent;color:#ff8a8a;border:1px solid rgba(255,120,120,.6);border-radius:10px;padding:8px 12px;cursor:pointer}
+.entrega{background:rgba(8,12,28,.85);border:1px solid rgba(120,160,255,.35);border-radius:14px;padding:14px;margin-top:12px;text-align:left}
+.entrega b{color:#ffd75e}.entrega .campo{margin-top:8px;color:#dbe6ff;word-break:break-all}
+.entrega a{color:#8fc1ff}.msg{margin-top:10px;color:#ffd75e;min-height:1.2em}
+.admin-item{border-top:1px solid rgba(212,175,55,.25);padding:10px 0;color:#dbe6ff}
+.pedido-status{font-weight:900}.st-pendente{color:#ffd75e}.st-aprovado{color:#8fc1ff}.st-recusado{color:#ff8a8a}.st-entregue{color:#7dff9a}</style><style>nav a{font-size:12px;white-space:nowrap}</style></head><body>
 <header><div class="logo">PVSR <b>HOLDING TECH</b> BUY</div><div class="sub">Painel de Vendas · catálogo oficial de divulgação</div></header>
 <div class="hero"><h1>Todos os projetos.<br><span>Um só painel.</span></h1>
-<p>Catálogo de venda e divulgação da PVSR HOLDING TECH: livros, apps e jogos pagos ou por anúncios, jornais gratuitos e o ecossistema gratuito. Toque em <b>Divulgar</b> e copie o post pronto pra WhatsApp ou Instagram.</p>
-<div class="stats"><div class="stat"><b id="total">0</b><span>projetos</span></div><div class="stat"><b id="free">0</b><span>gratuitos</span></div><div class="stat"><b id="paid">0</b><span>pagos ou anúncios</span></div><div class="stat"><b>1 toque</b><span>post pronto</span></div></div></div>
+<p>Catálogo de venda e divulgação da PVSR HOLDING TECH: livros, apps e jogos pagos ou por anúncios, jornais gratuitos e o ecossistema gratuito. Toque em <b>Pedir</b> pra fazer seu pedido pelo painel, ou em <b>Divulgar</b> e copie o post pronto pra WhatsApp ou Instagram.</p>
+<div class="stats"><div class="stat"><b id="total">0</b><span>projetos</span></div><div class="stat"><b id="free">0</b><span>gratuitos</span></div><div class="stat"><b id="paid">0</b><span>pagos ou anúncios</span></div><div class="stat"><b>5</b><span>em andamento</span></div><div class="stat"><b>1 toque</b><span>post pronto</span></div></div></div>
 <img class="heroart" src="artes/hero.jpg" alt="Arte espacial azul e dourada PVSR"></div><div class="controls"><input id="q" type="search" placeholder="Buscar projeto… ex.: Bune, jornal, logística">
 <div class="chips" id="chips"></div></div>
 <main>
 <section id="catalogo"><h2 class="sec">Catálogo <span>de venda</span></h2><div class="grid" id="grid"></div><p id="empty" style="display:none;color:#cbbd93">Nada encontrado. Tenta outra palavra.</p></section>
+
+<section id="andamento"><h2 class="sec">Projetos <span>em andamento</span></h2><p style="color:#c9d9f6">O que está nascendo na PVSR HOLDING TECH. Sem link e sem preço por enquanto — acompanha aqui e chama no atendimento pra entrar na lista.</p><div class="grid" id="grid-andamento"></div></section>
+
+<section id="minhas-compras"><h2 class="sec">Minhas <span>compras</span></h2>
+<div class="conta" id="conta-box">
+<h3>Pedir e resgatar sua compra</h3>
+<p>Entre ou crie sua conta pra fazer pedido pelo painel, acompanhar o status, resgatar o código e ver seu acesso: link do site/app, login e senha.</p>
+<div id="auth-area">
+<div class="row"><input id="auth-nome" placeholder="Seu nome (só no cadastro)" autocomplete="name"><input id="auth-email" type="email" placeholder="Seu e-mail" autocomplete="email"><input id="auth-senha" type="password" placeholder="Sua senha" autocomplete="current-password"></div>
+<div class="row" style="margin-top:10px"><button class="btn" onclick="painelAuth('entrar')">Entrar</button><button class="btn2" onclick="painelAuth('criar')">Criar conta</button></div>
+</div>
+<div id="logado-area" style="display:none">
+<p id="ola"></p>
+<div class="row"><input id="codigo-resgate" placeholder="Código de resgate ex.: PVSR-XXXX"><button class="btn" onclick="painelResgatar()">Resgatar compra</button><button class="btn2" onclick="painelSair()">Sair</button></div>
+<h3 style="margin-top:18px">Fazer um pedido</h3>
+<p>Escolha o produto, confira seu nome e contato e envie. O pedido cai no atendimento e você acompanha o status aqui.</p>
+<div class="row"><select id="ped-produto"></select><input id="ped-nome" placeholder="Seu nome"></div>
+<div class="row" style="margin-top:10px"><input id="ped-contato" placeholder="WhatsApp ou e-mail de contato"><input id="ped-obs" placeholder="Observação (opcional)"></div>
+<div class="row" style="margin-top:10px"><button class="btn" onclick="painelPedir()">Enviar pedido</button><button class="btn2" onclick="painelMeusPedidos()">Atualizar status</button></div>
+<div id="meus-pedidos"></div>
+<h3 style="margin-top:18px">Minhas compras resgatadas</h3>
+<div id="minhas-lista"></div>
+</div>
+<div class="msg" id="conta-msg"></div>
+</div>
+<div class="conta" id="admin-box" style="display:none;margin-top:16px">
+<h3>ADM · Pedidos e entregas</h3>
+<p>Cadastre o produto e a entrega: link do site/app, login, senha e código. Atribua ao e-mail do comprador ou deixe só o código pra ele resgatar.</p>
+<div class="row"><input id="adm-produto" placeholder="Produto ex.: Ritual de Bune"><input id="adm-link" placeholder="Link do site ou app https://..."></div>
+<div class="row" style="margin-top:10px"><input id="adm-login" placeholder="Login entregue"><input id="adm-senha" placeholder="Senha entregue"></div>
+<div class="row" style="margin-top:10px"><input id="adm-codigo" placeholder="Código (vazio = gerar)"><input id="adm-comprador" type="email" placeholder="E-mail do comprador (opcional)"></div>
+<div class="row" style="margin-top:10px"><textarea id="adm-instrucoes" placeholder="Instruções pro comprador (opcional)"></textarea></div>
+<div class="row" style="margin-top:10px"><button class="btn" onclick="painelAdminCriar()">Cadastrar entrega</button><button class="btn2" onclick="painelAdminListar()">Atualizar lista</button></div>
+<div class="msg" id="admin-msg"></div>
+<div id="admin-pedidos"></div><div id="admin-lista"></div>
+</div>
+</section>
 <section id="posts"><h2 class="sec">Posts <span>prontos</span></h2><div id="postlist"></div></section>
 </main>
 <footer>PVSR HOLDING TECH BUY · por Pedro Reis<br>Jornais e Logística são gratuitos. O resto é pago ou por anúncios — preço e condições no atendimento.</footer>
-<nav><a href="#catalogo">Catálogo</a><a href="#posts">Posts</a><a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">Topo</a></nav>
+<nav><a href="#catalogo">Catálogo</a><a href="#andamento">Andamento</a><a href="#minhas-compras">Pedidos</a><a href="#posts">Posts</a><a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">Topo</a></nav>
 <div class="toast" id="toast">Post copiado!</div>
 <script>
 const P=[
@@ -127,14 +176,13 @@ const P=[
 {n:"Zapp",c:"Apps",s:"Autorizado",d:"Zapp autorizado para divulgação e venda pela PVSR HOLDING TECH. Chama no atendimento pra saber mais.",u:"",a:4,t:"Pago ou anúncios"},
 {n:"Ritual de Riqueza — Bune",c:"Livros",s:"No ar",d:"Livro premium de 71 páginas + site com leitor completo: sigilo, enn palavra por palavra e ritual passo a passo.",u:"https://ritual-de-riqueza-bune.vercel.app/",a:5,t:"Pago ou anúncios"},
 {n:"Ritual de Sitri — Magnetismo",c:"Livros",s:"No ar",d:"Livro premium de 71 páginas + site com leitor completo: magnetismo amoroso e sexual, passo a passo sem subentendido.",u:"https://ritual-de-sitri-magnetismo.vercel.app/",a:6,t:"Pago ou anúncios"},
-{n:"Bibliotecas Arcanum",c:"Livros",s:"No ar",d:"Bibliotecas digitais com dezenas de obras de ocultismo e espiritualidade pra ler no celular.",u:"",a:7,t:"Pago ou anúncios"},
+{n:"Bibliotecas Arcanum — livros fechados",c:"Livros",s:"Acesso fechado",d:"Livros próprios das Bibliotecas Arcanum, acervo fechado: não é aberto ao público. Solicite acesso ou compre pelo pedido aqui no painel e receba seu código de resgate.",u:"",a:7,t:"Pago ou anúncios"},
 {n:"PVSR Play",c:"Apps",s:"No ar",d:"IPTV com catálogo público de filmes, séries e TV ao vivo. Sinal liberado na gestão após ativação.",u:"",a:8,t:"Pago ou anúncios"},
 {n:"PVSR Music",c:"Apps",s:"No ar",d:"App de música Android e web, fundo preto espacial, feito pra ouvir sem complicação.",u:"https://pvsr-music-web.vercel.app",a:9,t:"Pago ou anúncios"},
 {n:"PVSR Logística",c:"Apps",s:"No ar",d:"Parte do ecossistema PVSR para identificar e rastrear compras e encomendas. Não se paga: é o apoio gratuito das suas compras.",u:"https://pvsr-logistica.vercel.app",a:10,t:"Ecossistema gratuito"},
 {n:"PVSR INVEST",c:"Jornais",s:"Diário",d:"Jornal gratuito: relatório diário de investimentos e negócios, com série de educação financeira.",u:"https://jornal-pvsr-invest.vercel.app/",a:11,t:"Jornal gratuito"},
 {n:"Arcanum Jornal",c:"Jornais",s:"2x ao dia",d:"Jornal gratuito de ocultismo e astrologia, edições novas duas vezes por dia, leitura no celular.",u:"https://arcanum-jornal.vercel.app/",a:12,t:"Jornal gratuito"},
 {n:"Arcanum Astroflow Jornal",c:"Jornais",s:"No ar",d:"Jornal gratuito de numerologia e astrologia, com conta, progresso salvo, Cosmos 3D, lua 3D e imersão interativa.",u:"https://arcanum-astroflow-jornal.vercel.app/",a:13,t:"Jornal gratuito"},
-{n:"PVSR ONE — HQ",c:"IA",s:"No ar",d:"Biblioteca de HQ e clássicos pra ler no celular, com busca, ranking e continuar de onde parou.",u:"https://pvsr-one-hq.vercel.app",a:16,t:"Pago ou anúncios"},
 {n:"ars'goetia Reino das sombras",c:"Jogos",s:"Em teste",d:"Jogo 2D de aventura sombria com daemons, poderes, moedas coletáveis e chefões por fase.",u:"https://pedro-alice.vercel.app/goetia-fase5/",a:18,t:"Pago ou anúncios"},
 {n:"O Cartógrafo do Nevoeiro",c:"Jogos",s:"Em teste",d:"Jogo de mistério e exploração: arquivo infinito, espelhos-porta e objetivos por sala.",u:"https://o-cartografo-do-nevoeiro.vercel.app/",a:19,t:"Pago ou anúncios"},
 {n:"Jogos de casal e mundos 3D",c:"Jogos",s:"Sob encomenda",d:"Jogos personalizados de casal e mundos 3D interativos feitos sob medida pra presentear.",u:"",a:20,t:"Pago ou anúncios"}
@@ -151,7 +199,7 @@ async function copy(t){try{await navigator.clipboard.writeText(t)}catch(e){const
 const groups=[["Pago ou anúncios","Pagos ou por anúncios","Produtos e serviços de venda da PVSR, ou sustentados por anúncios."],["Jornal gratuito","Jornais gratuitos","Não se paga: leitura livre pra todo mundo."],["Ecossistema gratuito","Ecossistema gratuito","Apoio gratuito das suas compras — não se paga."]];
 function card(p){return '<article class="card">'+art(p)+'<div class="body"><div class="cat">'+p.c+'</div><h2>'+p.n+'</h2><div><span class="status'+(p.s==='Em teste'?' wait':'')+'">'+p.s+'</span><span class="tipo'+(p.t==='Pago ou anúncios'?'':' free')+'">'+(p.t==='Pago ou anúncios'?'Pago ou anúncios':'Gratuito')+'</span></div><p>'+p.d+'</p><div class="row">'
 +(p.u?'<a class="btn open" href="'+p.u+'" target="_blank" rel="noopener">Abrir</a>':'')
-+'<button class="btn share" data-i="'+P.indexOf(p)+'">Divulgar</button></div></div></article>'}
++'<button class="btn" onclick="painelEscolherPedido(\''+p.n.replace(/'/g,"\\'")+'\')">Pedir</button><button class="btn share" data-i="'+P.indexOf(p)+'">Divulgar</button></div></div></article>'}
 function render(){const term=q.value.toLowerCase().trim();const match=p=>(!term||(p.n+' '+p.d+' '+p.c+' '+p.t).toLowerCase().includes(term));
 let html='',count=0;
 groups.forEach(g=>{if(cat!=='Todos'&&cat!==g[0])return;const list=P.filter(p=>p.t===g[0]&&match(p));if(!list.length)return;count+=list.length;
@@ -160,15 +208,55 @@ grid.innerHTML=html;
 document.getElementById('empty').style.display=count?'none':'block';
 grid.querySelectorAll('.share').forEach(b=>b.onclick=()=>copy(post(P[+b.dataset.i])))}
 q.oninput=render;render();
+const AND=[
+{n:"Atlas",c:"Em andamento",s:"Em andamento",d:"Projeto Atlas em construção na PVSR HOLDING TECH. Em breve mais detalhes aqui no painel.",a:20},
+{n:"Arcanum Astroflow Jornal",c:"Jornais",s:"Lançamento 23/12/2026",d:"Jornal de numerologia e astrologia com Cosmos 3D, lua 3D e imersão interativa. Lançamento marcado para 23/12/2026.",a:13},
+{n:"Cria Vídeo",c:"Em andamento",s:"Em andamento",d:"Criador de vídeo da PVSR em construção: vídeo a partir de texto e imagem, direto do celular.",a:8},
+{n:"Engineer — construtor de app por IA",c:"Em andamento",s:"Em andamento",d:"Construtor de aplicativos por inteligência artificial em construção: descreve a ideia e a IA monta o app.",a:16},
+{n:"Nimbo Drive",c:"Em andamento",s:"Em andamento",d:"Nuvem de arquivos Nimbo Drive em construção, parte do ecossistema PVSR.",a:10}
+];
+function postAnd(p){return "🚀 Em andamento na PVSR HOLDING TECH: "+p.n+"\n\n"+p.d+"\n\n👉 Acompanha no Painel de Vendas PVSR e chama no atendimento pra entrar na lista.\n\n#PVSR #PVSRHoldingTech"}
+document.getElementById('grid-andamento').innerHTML=AND.map((p,i)=>'<article class="card">'+art(p)+'<div class="body"><div class="cat">'+p.c+'</div><h2>'+p.n+'</h2><div><span class="status wait">'+p.s+'</span><span class="tipo">Em andamento</span></div><p>'+p.d+'</p><div class="row"><button class="btn" onclick="painelEscolherPedido(\''+p.n+'\')">Pedir</button><button class="btn share" data-and="'+i+'">Divulgar</button></div></div></article>').join('');
+document.querySelectorAll('[data-and]').forEach(b=>b.onclick=()=>copy(postAnd(AND[+b.dataset.and])));
+
 const posts=[
 "✅ Autorizados PVSR HOLDING TECH BUY:\n\nArcanum Jornal, Arcanum Lernomand, Arcanum SBS, IPTV Poro Play, Zapp e muito mais.\n\nChama no atendimento e escolhe o seu.\n\n#PVSR #PVSRHoldingTech",
 "🚀 PVSR HOLDING TECH BUY chegou!\n\nLivros, apps e jogos pagos ou por anúncios, jornais gratuitos e ecossistema gratuito num só catálogo. Escolhe o seu e chama no atendimento.\n\n#PVSR #PVSRHoldingTech",
 "📚 Ritual de Riqueza — Bune e Ritual de Sitri já disponíveis!\n\nLivro premium + site com leitor completo, sigilo e passo a passo pra você mesmo fazer.\n\n👉 ritual-de-riqueza-bune.vercel.app\n👉 ritual-de-sitri-magnetismo.vercel.app",
-"🎮 PVSR ONE — HQ no celular: clássicos pra ler, busca, ranking e continuar de onde parou.\n\n👉 pvsr-one-hq.vercel.app",
 "📰 Jornais GRATUITOS, todo dia tem edição nova: Arcanum Jornal, Astroflow e PVSR INVEST.\n\nOcultismo, astrologia e investimentos direto no seu celular, sem pagar.",
+"🚀 Projetos em andamento na PVSR HOLDING TECH:\n\nAtlas · Arcanum Astroflow Jornal (lançamento 23/12/2026) · Cria Vídeo · Engineer, construtor de app por IA · Nimbo Drive.\n\nAcompanha no painel e chama no atendimento pra entrar na lista.\n\n#PVSR #PVSRHoldingTech",
+"📚 Bibliotecas Arcanum: livros próprios, acervo fechado.\n\nSolicita acesso ou compra pelo pedido no Painel de Vendas PVSR e recebe seu código de resgate.",
 "✅ Logística PVSR é gratuita: faz parte do ecossistema pra você identificar e rastrear suas compras.\n\n👉 pvsr-logistica.vercel.app"
 ];
 document.getElementById('postlist').innerHTML=posts.map((t,i)=>'<div class="post">'+t+'<div class="row"><button class="btn copy" data-p="'+i+'">Copiar post</button></div></div>').join('');
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>copy(posts[+b.dataset.p]));
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+<script>
+const API='/api/painel';let painelToken=localStorage.getItem('painel_token')||'';let painelUser=null;
+const $id=i=>document.getElementById(i);const esc=t=>String(t||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function painelApi(corpo){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json',...(painelToken?{Authorization:'Bearer '+painelToken}:{})},body:JSON.stringify(corpo)});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.erro||'Erro. Tente de novo.');return d}
+function entregaHtml(e){return `<div class="entrega"><b>${esc(e.produto)}</b>${e.link?`<div class="campo">Acesso: <a href="${esc(e.link)}" target="_blank" rel="noopener">${esc(e.link)}</a></div>`:''}${e.login?`<div class="campo">Login: ${esc(e.login)}</div>`:''}${e.senha?`<div class="campo">Senha: ${esc(e.senha)}</div>`:''}${e.instrucoes?`<div class="campo">${esc(e.instrucoes)}</div>`:''}</div>`}
+async function painelMinhas(){try{const d=await painelApi({acao:'minhas'});$id('minhas-lista').innerHTML=d.entregas.length?d.entregas.map(entregaHtml).join(''):'<p style="margin-top:12px">Nenhuma compra resgatada ainda. Cole seu código acima.</p>'}catch(e){$id('conta-msg').textContent=e.message}}
+async function painelEntrarUI(u){painelUser=u;$id('auth-area').style.display='none';$id('logado-area').style.display='block';$id('ola').textContent='Olá, '+u.nome+(u.papel==='admin'?' · administrador':'');$id('admin-box').style.display=u.papel==='admin'?'block':'none';$id('ped-nome').value=u.nome;$id('ped-contato').value=u.email;painelPopularProdutos();await painelMeusPedidos();await painelMinhas();if(u.papel==='admin')painelAdminListar()}
+async function painelAuth(acao){try{const d=await painelApi({acao,nome:$id('auth-nome').value,email:$id('auth-email').value,senha:$id('auth-senha').value});painelToken=d.token;localStorage.setItem('painel_token',painelToken);$id('conta-msg').textContent='';await painelEntrarUI(d.usuario)}catch(e){$id('conta-msg').textContent=e.message}}
+async function painelResgatar(){try{const d=await painelApi({acao:'resgatar',codigo:$id('codigo-resgate').value});$id('conta-msg').textContent='Compra resgatada: '+d.entrega.produto;$id('codigo-resgate').value='';await painelMinhas()}catch(e){$id('conta-msg').textContent=e.message}}
+function painelSair(){painelApi({acao:'sair'}).catch(()=>{});painelToken='';localStorage.removeItem('painel_token');location.reload()}
+async function painelAdminCriar(){try{const d=await painelApi({acao:'admin-entrega-criar',produto:$id('adm-produto').value,link:$id('adm-link').value,login:$id('adm-login').value,senha:$id('adm-senha').value,codigo:$id('adm-codigo').value,compradorEmail:$id('adm-comprador').value,instrucoes:$id('adm-instrucoes').value});$id('admin-msg').textContent='Entrega criada. Código pro comprador: '+d.codigo;['adm-produto','adm-link','adm-login','adm-senha','adm-codigo','adm-comprador','adm-instrucoes'].forEach(i=>$id(i).value='');painelAdminListar()}catch(e){$id('admin-msg').textContent=e.message}}
+async function painelAdminDecidir(id,decisao){try{await painelApi({acao:'admin-entrega-decidir',id,decisao});painelAdminListar()}catch(e){$id('admin-msg').textContent=e.message}}
+async function painelAdminUsuario(email,decisao){try{await painelApi({acao:'admin-usuario-decidir',email,decisao});painelAdminListar()}catch(e){$id('admin-msg').textContent=e.message}}
+async function painelAdminListar(){try{const d=await painelApi({acao:'admin-listar'});
+$id('admin-pedidos').innerHTML='<h3 style="margin-top:16px">Pedidos recebidos</h3>'+((d.pedidos||[]).length?d.pedidos.map(p=>`<div class="admin-item"><b>${esc(p.produto)}</b> · <span class="pedido-status st-${esc(p.status)}">${esc(STATUS_PEDIDO[p.status]||p.status)}</span><br>${esc(p.nome)} · ${esc(p.contato)} · conta: ${esc(p.compradorEmail)}${p.observacao?'<br>Obs.: '+esc(p.observacao):''}${p.status!=='entregue'?`<div class="row" style="margin-top:8px"><input id="ped-link-${p.id}" placeholder="Link site/app https://..."><input id="ped-login-${p.id}" placeholder="Login entregue"></div><div class="row" style="margin-top:8px"><input id="ped-senha-${p.id}" placeholder="Senha entregue"><input id="ped-inst-${p.id}" placeholder="Instruções (opcional)"></div>`:''}<div class="row" style="margin-top:8px">${p.status==='pendente'?`<button class="btn2" onclick="painelAdminPedido('${p.id}','aprovar')">Aprovar</button><button class="btn-danger" onclick="painelAdminPedido('${p.id}','recusar')">Recusar</button>`:''}${p.status!=='entregue'&&p.status!=='recusado'?`<button class="btn" onclick="painelAdminPedido('${p.id}','entregar')">Entregar código</button>`:''}</div></div>`).join(''):'<p>Nenhum pedido ainda.</p>');
+$id('admin-lista').innerHTML='<h3 style="margin-top:16px">Entregas</h3>'+(d.entregas.length?d.entregas.map(e=>`<div class="admin-item"><b>${esc(e.produto)}</b> · ${esc(e.status)} · comprador: ${esc(e.compradorEmail||'aguardando resgate')}<br>${e.link?esc(e.link)+'<br>':''}${e.login?'Login: '+esc(e.login)+' ':''}${e.senha?'Senha: '+esc(e.senha):''}<div class="row" style="margin-top:8px">${e.status==='ativa'?`<button class="btn-danger" onclick="painelAdminDecidir('${e.id}','revogar')">Revogar</button>`:`<button class="btn2" onclick="painelAdminDecidir('${e.id}','reativar')">Reativar</button>`}<button class="btn-danger" onclick="if(confirm('Excluir esta entrega?'))painelAdminDecidir('${e.id}','excluir')">Excluir</button></div></div>`).join(''):'<p>Nenhuma entrega ainda.</p>')
++'<h3 style="margin-top:16px">Contas</h3>'+d.usuarios.map(u=>`<div class="admin-item">${esc(u.nome)} · ${esc(u.email)} · ${esc(u.papel)} · ${esc(u.status)} ${u.papel!=='admin'?(u.status==='autorizado'?`<button class="btn-danger" onclick="painelAdminUsuario('${esc(u.email)}','revogar')">Revogar conta</button>`:`<button class="btn2" onclick="painelAdminUsuario('${esc(u.email)}','autorizar')">Autorizar</button>`):''}</div>`).join('');
+}catch(e){$id('admin-msg').textContent=e.message}}
+
+const STATUS_PEDIDO={pendente:'⏳ Aguardando atendimento',aprovado:'✅ Aprovado — preparando entrega',recusado:'❌ Recusado — fale com o atendimento',entregue:'🎉 Entregue — resgate seu código acima'};
+function painelPopularProdutos(){const sel=$id('ped-produto');if(!sel||sel.options.length)return;[...P.map(p=>p.n),...AND.map(p=>p.n+' (em andamento)')].forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;sel.appendChild(o)})}
+function painelEscolherPedido(nome){painelPopularProdutos();const sel=$id('ped-produto');[...sel.options].forEach(o=>{if(o.value===nome||o.value.startsWith(nome))sel.value=o.value});document.getElementById('minhas-compras').scrollIntoView({behavior:'smooth'});$id('conta-msg').textContent=painelUser?'Produto escolhido: '+nome+'. Confira nome e contato e envie o pedido.':'Entre ou crie sua conta pra pedir: '+nome}
+async function painelPedir(){try{const d=await painelApi({acao:'pedido-criar',produto:$id('ped-produto').value,nome:$id('ped-nome').value,contato:$id('ped-contato').value,observacao:$id('ped-obs').value});$id('conta-msg').textContent='Pedido enviado: '+d.pedido.produto+' — aguardando atendimento.';$id('ped-obs').value='';await painelMeusPedidos()}catch(e){$id('conta-msg').textContent=e.message}}
+async function painelMeusPedidos(){try{const d=await painelApi({acao:'meus-pedidos'});$id('meus-pedidos').innerHTML=d.pedidos.length?'<h3 style="margin-top:14px">Meus pedidos</h3>'+d.pedidos.map(p=>`<div class="entrega"><b>${esc(p.produto)}</b><div class="campo pedido-status st-${esc(p.status)}">${esc(STATUS_PEDIDO[p.status]||p.status)}</div>${p.codigo?`<div class="campo">Código de resgate: <b>${esc(p.codigo)}</b></div>`:''}${p.observacao?`<div class="campo">Obs.: ${esc(p.observacao)}</div>`:''}</div>`).join(''):'<p style="margin-top:12px">Nenhum pedido ainda.</p>'}catch(e){$id('conta-msg').textContent=e.message}}
+async function painelAdminPedido(id,decisao){try{const corpo={acao:'admin-pedido-decidir',id,decisao};if(decisao==='entregar'){corpo.link=$id('ped-link-'+id).value;corpo.login=$id('ped-login-'+id).value;corpo.senha=$id('ped-senha-'+id).value;corpo.instrucoes=$id('ped-inst-'+id).value}const d=await painelApi(corpo);$id('admin-msg').textContent=decisao==='entregar'?'Pedido entregue. Código do comprador: '+d.codigo:'Pedido '+decisao+'.';painelAdminListar()}catch(e){$id('admin-msg').textContent=e.message}}
+painelPopularProdutos();
+if(painelToken){painelApi({acao:'eu'}).then(d=>painelEntrarUI(d.usuario)).catch(()=>{painelToken='';localStorage.removeItem('painel_token')})}
 </script></body></html>
