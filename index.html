@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Painel de Vendas 2027 — Catálogo de vendas e divulgação PVSR HOLDING TECH BUY</title><meta name="description" content="Catálogo de vendas e divulgação oficial da PVSR HOLDING TECH: livros, apps, jogos, HQ Mania, jornais gratuitos, serviços, automação, sites e assinaturas. Peça pelo painel e resgate seu acesso na sua conta."><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="PVSR HOLDING TECH BUY — Catálogo de vendas e divulgação"><meta property="og:description" content="Todos os projetos e serviços da PVSR HOLDING TECH num só painel. Atualizado para 2027."><meta property="og:url" content="https://painel-vendas-pvsr.vercel.app/"><meta property="og:image" content="https://painel-vendas-pvsr.vercel.app/artes/hero.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://painel-vendas-pvsr.vercel.app/"><link rel="icon" type="image/png" sizes="32x32" href="icon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="preload" as="image" href="artes/hero.jpg" fetchpriority="high"><meta name="theme-color" content="#02040a"><link rel="manifest" href="manifest.webmanifest"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"><style>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Painel de Vendas 2027 — Catálogo de vendas e divulgação PVSR HOLDING TECH BUY</title><meta name="description" content="Catálogo de vendas e divulgação oficial da PVSR HOLDING TECH: livros, apps, jogos, HQ Mania, jornais gratuitos, serviços, automação, sites e assinaturas. Peça pelo painel e resgate seu acesso na sua conta."><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="PVSR HOLDING TECH BUY — Catálogo de vendas e divulgação"><meta property="og:description" content="Todos os projetos e serviços da PVSR HOLDING TECH num só painel. Atualizado para 2027."><meta property="og:url" content="https://painel-vendas-pvsr.vercel.app/"><meta property="og:image" content="https://painel-vendas-pvsr.vercel.app/artes/hero.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://painel-vendas-pvsr.vercel.app/"><link rel="icon" type="image/png" sizes="32x32" href="icon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="preload" as="image" href="artes/hero.jpg" fetchpriority="high"><meta name="theme-color" content="#02040a"><meta name="color-scheme" content="dark"><style id="v16-fundo-escuro">html{background:#02040a!important;color-scheme:dark}body{background-color:#02040a!important}</style><link rel="manifest" href="manifest.webmanifest"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"><style>
 *{box-sizing:border-box}body{margin:0;background:#050505;color:#f5ecd7;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 a{color:#ffd76a}header{position:sticky;top:0;z-index:5;background:rgba(5,5,5,.94);backdrop-filter:blur(8px);border-bottom:1px solid #6b5518;padding:14px 16px}
 .logo{font-weight:900;letter-spacing:.04em;font-size:20px}.logo b{color:#ffd400}.sub{color:#cbbd93;font-size:13px;margin-top:2px}
@@ -522,6 +522,19 @@ body.menu-aberto{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.menu-lateral,.menu-overlay,.menu-btn span,.menu-item{transition:none}}
 @media print{.menu-btn,.menu-rotulo,.menu-lateral,.menu-overlay{display:none!important}}
 </style>
+
+<style id="v16-sem-branco-rolagem">
+/* v16: nunca branco/invisivel ao descer a tela */
+html{background:#02040a!important;color-scheme:dark}
+body{background-color:#02040a!important}
+.reveal,.reveal.will,.reveal.will.in,.reveal.in{opacity:1!important;transform:none!important;transition:none!important}
+.card{animation:none!important}
+img{background:#071226}
+header,nav,.controls,.menu-overlay{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+header{background:rgba(2,5,14,.97)!important}
+nav{background:rgba(2,6,16,.97)!important}
+.controls{background:rgba(2,5,14,.97)!important}
+</style>
 </head><body>
 <header><div class="brand"><div class="logo">PVSR <b>HOLDING TECH</b> BUY</div><div class="sub">Catálogo de vendas e divulgação oficial · 2027</div></div><span class="menu-rotulo" aria-hidden="true">Menu</span><button type="button" class="menu-btn" id="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-lateral" aria-haspopup="dialog"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button></header>
 <div class="menu-overlay" id="menu-overlay" hidden></div>
@@ -802,8 +815,7 @@ function painelAtalho(tipo){
   render();
   document.getElementById(tipo==='casal'?'destaque-casal':'catalogo').scrollIntoView({behavior:'smooth'});
 }
-const revealObs=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');revealObs.unobserve(e.target)}}),{threshold:.08}):null;
-document.querySelectorAll('.reveal').forEach(el=>{if(revealObs){el.classList.add('will');revealObs.observe(el)}else el.classList.add('in')});
+document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));/* v16: sem reveal, conteudo sempre visivel */
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{});
 (function(){const fl=document.querySelector('.wafloat');if(!fl||!('IntersectionObserver'in window))return;let heroVis=true,contaVis=false;const upd=()=>fl.classList.toggle('oculto',heroVis||contaVis);
 new IntersectionObserver(es=>{heroVis=es[0].isIntersecting;upd()},{threshold:.12}).observe(document.querySelector('.hero'));

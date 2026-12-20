@@ -1,5 +1,5 @@
-// Painel Vendas v15 — HTML sempre da rede (versão nova chega), imagens em cache.
-const C = 'pvsr-buy-v15';
+// Painel Vendas v16 — HTML sempre da rede (versão nova chega), imagens em cache.
+const C = 'pvsr-buy-v16';
 self.addEventListener('install', e => { self.skipWaiting(); });
 self.addEventListener('activate', e => e.waitUntil(
   caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k))))
