@@ -1,5 +1,5 @@
-// Painel Vendas v13 — HTML sempre da rede (versão nova chega), imagens em cache.
-const C = 'pvsr-buy-v13';
+// Painel Vendas v14 — HTML sempre da rede (versão nova chega), imagens em cache.
+const C = 'pvsr-buy-v14';
 self.addEventListener('install', e => { self.skipWaiting(); });
 self.addEventListener('activate', e => e.waitUntil(
   caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k))))
@@ -11,10 +11,10 @@ self.addEventListener('fetch', e => {
   const ehPagina = e.request.mode === 'navigate' || url.pathname === '/' || url.pathname.endsWith('.html');
   if (ehPagina) {
     e.respondWith(fetch(e.request).then(r => {
-      const copia = r.clone();
-      caches.open(C).then(c => c.put('index.html', copia));
+      if (r.ok) { const copia = r.clone(); caches.open(C).then(c => c.put('index.html', copia)); }
       return r;
-    }).catch(() => caches.match('index.html')));
+    }).catch(async () => (await caches.match('index.html')) ||
+      new Response('Painel offline. Confira sua internet e recarregue.', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } })));
     return;
   }
   e.respondWith(caches.match(e.request).then(hit => {
