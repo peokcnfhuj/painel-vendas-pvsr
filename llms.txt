@@ -1,0 +1,13 @@
+# Painel de Vendas PVSR
+
+> Painel de vendas PVSR para acompanhar vendas, produtos e resultados em português, com visão rápida para decidir e vender melhor.
+
+## Páginas principais
+- [Início](https://painel-vendas-pvsr.vercel.app/)
+- [sobre.html](https://painel-vendas-pvsr.vercel.app/sobre.html)
+- [blog.html](https://painel-vendas-pvsr.vercel.app/blog.html)
+- [contato.html](https://painel-vendas-pvsr.vercel.app/contato.html)
+- [privacidade.html](https://painel-vendas-pvsr.vercel.app/privacidade.html)
+- [termos.html](https://painel-vendas-pvsr.vercel.app/termos.html)
+
+Atualizado em 30/12/2026.
