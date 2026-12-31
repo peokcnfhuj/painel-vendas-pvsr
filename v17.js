@@ -60,6 +60,26 @@ if(gradeAnd){
   var img=novo.querySelector('img');if(img){img.src=capa('campeoes',campeoes.n,'EM ANDAMENTO');img.alt=campeoes.n}
   var h3=novo.querySelector('h3');if(h3)h3.textContent=campeoes.n;
   var desc=novo.querySelector('.desc');if(desc)desc.textContent=campeoes.d;
+
+/* correcao final v19 */
+setTimeout(function(){
+ var mapa={
+ 'Arcanum Astroflow Jornal':'Você recebe: prévia grátis para experimentar e, na edição completa (R$ 13,90 por gift card), o jornal inteiro liberado com todas as leituras.',
+ 'Radar PVSR de lugares':'Você recebe: acesso ao Radar de lugares no navegador, com busca por localização ou descrição, mapa GPS 3D, roteiro com IA e blog.',
+ 'Radar de compras e revendas PVSR':'Você recebe: acesso ao Radar de compras e revendas, com varredura de marketplaces, foto, FIPE, estimativa de lucro de revenda e extensão Chrome.',
+ 'Radar PVSR — Campeões de Vendas':'Você recebe: projeto em andamento, ainda sem link e sem preço. Entre na lista pelo botão Pedir para ser avisado quando chegar.'};
+ document.querySelectorAll('.card').forEach(function(c){
+  var h=c.querySelector('h2,h3');if(!h)return;var nome=h.textContent.trim();if(!mapa[nome])return;
+  var achou=false;
+  c.querySelectorAll('p').forEach(function(p){if(p.textContent.indexOf('Você recebe:')===0){p.textContent=mapa[nome];achou=true}});
+  if(!achou){var p=document.createElement('p');p.textContent=mapa[nome];var b=c.querySelector('.btn-ver-projeto');if(b)c.insertBefore(p,b);else c.appendChild(p)}
+ });
+ var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),nos=[];while(w.nextNode())nos.push(w.nextNode());
+ nos.forEach(function(n){
+  if(n.nodeValue.indexOf('Arcanum Astroflow Jornal (lançamento')>-1)n.nodeValue=n.nodeValue.replace('Arcanum Astroflow Jornal (lançamento 23/12/2026)','Radar PVSR — Campeões de Vendas');
+  if(n.nodeValue.indexOf('Arcanum Jornal, Astroflow e PVSR INVEST')>-1)n.nodeValue=n.nodeValue.replace('Arcanum Jornal, Astroflow e PVSR INVEST','Arcanum Jornal e PVSR INVEST — e o Astroflow já lançado, com prévia grátis');
+ });
+},600);
   $$('.tag',novo).forEach(function(t){if(/andamento|breve|lan/i.test(t.textContent))t.textContent='Em andamento'});
   $$('a',novo).forEach(function(a){if(/abrir/i.test(a.textContent))a.remove()});
   $$('button',novo).forEach(function(b){
