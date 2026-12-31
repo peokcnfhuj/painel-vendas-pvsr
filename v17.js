@@ -217,3 +217,27 @@ function injetar(){
 }
 injetar();new MutationObserver(injetar).observe(document.body,{childList:true,subtree:true});
 })();
+
+/* textos finais dos cards novos e posts */
+(function(){
+var recebe={
+'Arcanum Astroflow Jornal':'Você recebe: prévia grátis para experimentar e, na edição completa (R$ 13,90 por gift card), o jornal inteiro liberado com todas as leituras.',
+'Radar PVSR de lugares':'Você recebe: acesso ao Radar de lugares no navegador, com busca por localização ou descrição, mapa GPS 3D, roteiro com IA e blog.',
+'Radar de compras e revendas PVSR':'Você recebe: acesso ao Radar de compras e revendas, com varredura de marketplaces, foto, FIPE, estimativa de lucro de revenda e extensão Chrome.',
+'Radar PVSR — Campeões de Vendas':'Você recebe: projeto em andamento, ainda sem link e sem preço. Entre na lista pelo botão Pedir para ser avisado quando chegar.'};
+function corrigir(){
+ Array.prototype.forEach.call(document.querySelectorAll('.card'),function(c){
+  var h=c.querySelector('h2,h3');if(!h)return;var nome=h.textContent.trim();if(!recebe[nome])return;
+  var alvo=null;Array.prototype.forEach.call(c.querySelectorAll('p,div'),function(e){if(!alvo&&e.children.length===0&&/^Você recebe:/.test(e.textContent.trim()))alvo=e});
+  if(alvo){if(alvo.textContent.trim()!==recebe[nome])alvo.textContent=recebe[nome]}
+  else{var p=document.createElement('p');p.textContent=recebe[nome];var row=c.querySelector('.row');if(row)c.insertBefore(p,row);else c.appendChild(p)}
+ });
+}
+corrigir();new MutationObserver(corrigir).observe(document.body,{childList:true,subtree:true});
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),nos=[];while(w.nextNode())nos.push(w.nextNode());
+nos.forEach(function(n){
+ n.nodeValue=n.nodeValue.replace(/Arcanum Astroflow Jornal \(lançamento 23\/12\/2026\)/g,'Radar PVSR — Campeões de Vendas')
+ .replace('Arcanum Jornal, Astroflow e PVSR INVEST','Arcanum Jornal e PVSR INVEST — e o Astroflow já lançado, com prévia grátis')
+ .replace(/Arcanum Astroflow \(lançamento 23\/12\/2026\)/g,'Radar PVSR — Campeões de Vendas');
+});
+})();
