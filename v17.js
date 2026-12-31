@@ -185,3 +185,35 @@ if(menuNav){
 if(location.hash.indexOf('#projeto=')===0)abrirProjeto(decodeURIComponent(location.hash.slice(9)));
 else if(location.hash.indexOf('#blog=')===0)abrirArtigo(+location.hash.slice(6));
 })();
+
+/* ajuste as classes reais do painel (titulos h2) */
+(function(){
+var st=document.createElement('style');st.textContent='header{background:rgba(4,8,17,.9)!important;backdrop-filter:blur(14px);border-bottom:1px solid rgba(212,175,55,.25)!important}.card h2{font-family:Georgia,serif!important;font-weight:500!important}.card p{color:#9aa7bf;line-height:1.68}.open,.share{border-radius:999px!important;letter-spacing:.03em}.chips button{border-radius:999px!important}nav{background:rgba(4,8,17,.92)!important;backdrop-filter:blur(14px);border-top:1px solid rgba(212,175,55,.25)!important}.btn-ver-projeto{margin:0 18px 18px;width:calc(100% - 36px)}#blog{max-width:1120px;margin:0 auto;padding:44px 20px}';document.head.appendChild(st);
+function cards(r){return Array.prototype.slice.call((r||document).querySelectorAll('.card'))}
+function titulo(c){var h=c.querySelector('h2,h3');return h?h.textContent.trim():''}
+var grade=document.getElementById('grid-andamento');
+if(grade){
+ cards(grade).forEach(function(c){if(/Arcanum Astroflow/i.test(titulo(c)))c.remove()});
+ var lista=cards(grade),clone=lista[lista.length-1];
+ if(clone&&titulo(clone)!=='Radar PVSR — Campeões de Vendas'){
+  var h=clone.querySelector('h2,h3');if(h)h.textContent='Radar PVSR — Campeões de Vendas';
+  var ps=clone.querySelectorAll('p');
+  if(ps[0])ps[0].textContent='App no estilo Radar que acha o que mais está vendendo em todos os sites — ou num site específico, colando o link ou abrindo a loja. Em andamento, chegando.';
+  if(ps[1])ps[1].textContent='Pra quem: quem vende ou quer vender e precisa saber, sem achismo, quais produtos estão saindo mais.';
+  if(ps[2])ps[2].textContent='Você recebe: projeto em andamento, ainda sem link e sem preço. Entre na lista pelo botão Pedir para ser avisado quando chegar.';
+  var w=document.createTreeWalker(clone,NodeFilter.SHOW_TEXT),nos=[];while(w.nextNode())nos.push(w.nextNode());
+  nos.forEach(function(n){n.nodeValue=n.nodeValue.split('Lista de espera').join('Em andamento')});
+ }
+}
+var stats=document.querySelector('.stats');
+if(stats){var nums=Array.prototype.slice.call(stats.querySelectorAll('b,strong')).filter(function(e){return /^\d+$/.test(e.textContent.trim())});var vals=[String(P.length),String(P.filter(function(p){return p.t!=='Pago ou anúncios'}).length),String(P.filter(function(p){return p.t==='Pago ou anúncios'}).length),String(AND.length)];nums.forEach(function(e,i){if(vals[i])e.textContent=vals[i]})}
+function injetar(){
+ cards().forEach(function(c){
+  if(c.querySelector('.btn-ver-projeto'))return;var nome=titulo(c);if(!nome)return;
+  var b=document.createElement('button');b.className='btn-ver-projeto';b.type='button';b.textContent='Ver página do projeto';
+  b.onclick=function(){location.hash='#projeto='+encodeURIComponent(nome);location.reload()};
+  c.appendChild(b);
+ });
+}
+injetar();new MutationObserver(injetar).observe(document.body,{childList:true,subtree:true});
+})();
