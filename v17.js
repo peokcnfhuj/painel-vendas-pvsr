@@ -61,6 +61,8 @@ if(gradeAnd){
   var h3=novo.querySelector('h3');if(h3)h3.textContent=campeoes.n;
   var desc=novo.querySelector('.desc');if(desc)desc.textContent=campeoes.d;
 
+setTimeout(function(){document.querySelectorAll('.card p').forEach(function(p){var t=p.textContent.trim();if(t==='Você recebe: Leitura gratuita e completa para compartilhar.'||t.indexOf('Você recebe: App grátis de astrologia')===0||t.indexOf('Você recebe: Entrar na lista de espera')===0)p.remove()})},900);
+
 /* correcao final v19 */
 setTimeout(function(){
  var mapa={
